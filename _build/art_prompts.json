@@ -239,6 +239,32 @@
       "id": "other-tea",
       "s": "side",
       "p": "One clear glass cup of hot herbal tea with a tea bag string, amber colour."
+    },
+    {
+      "id": "L-sourdough",
+      "s": "top",
+      "p": "One slice of toasted artisan sourdough bread seen from directly above: an irregular rustic oval, golden toasted open crumb full of holes, dark blistered crust all around the edge. Nothing on it."
+    },
+    {
+      "id": "L-avocado",
+      "s": "top",
+      "p": "A flat wide oval smear of chunky mashed avocado, like guacamole spread directly on a pure white surface, seen from directly above, rough green texture with small avocado chunks and black pepper flecks. Nothing else: no bread, no toast, no bowl, no plate, no slices."
+    },
+    {
+      "id": "L-tomato",
+      "s": "top",
+      "p": "One round slice of ripe red tomato seen from directly above, juicy, seeds and gel visible."
+    },
+    {
+      "id": "L-cucumber",
+      "s": "top",
+      "p": "One thin round slice of fresh cucumber seen from directly above, pale green flesh, seed ring, dark green skin edge."
+    },
+    {
+      "id": "L-dill",
+      "s": "top",
+      "p": "One small sprig of fresh feathery dill seen from directly above."
     }
-  ]
+  ],
+  "top_style": "Overhead top-down studio food photograph, perfectly flat lay viewed from directly above, centered, isolated on a plain pure white seamless background, soft even daylight, crisp detail, fresh vivid colours, generous empty space around it. "
 }

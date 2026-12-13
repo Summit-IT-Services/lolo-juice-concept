@@ -1,0 +1,93 @@
+{
+  "_note": "Process promo reels v2 (fresh-to-cup smoothie, build-a-toast). Keyframes = first frame of each LTX shot. Text = kinetic words over the shot. Only menu facts in text.",
+  "style": "Bright fresh commercial food video still, tall vertical portrait composition, clean pale mint and white kitchen counter, soft natural daylight, vivid true colours, photorealistic, crisp detail, shallow depth of field. ",
+  "tail": " No text, no letters, no logos, no labels, no hands, no people.",
+  "reels": {
+    "smoothie": [
+      {
+        "id": "s1",
+        "text": [
+          "Real",
+          "fruit."
+        ],
+        "key": "Fresh whole strawberries, banana slices and blueberries plunging into a clear glass bowl of fresh water, a big crystal-clear splash and bubbles frozen mid-air, slow motion, side view.",
+        "motion": "Slow motion: the fruit plunges into the water, the splash rises and falls back, bubbles swirl around the strawberries and blueberries as they sink and bob. Static camera."
+      },
+      {
+        "id": "s2",
+        "text": [
+          "Almond",
+          "milk."
+        ],
+        "key": "Fresh strawberries and banana slices falling into an empty clear glass blender jar with a handle and measuring marks, sitting on a stainless blender base on a white counter, a smooth stream of almond milk pouring in from above, droplets in the air.",
+        "motion": "Slow motion: strawberries and banana slices tumble down into the blender jar while the almond milk stream pours in and splashes up around them. Static camera."
+      },
+      {
+        "id": "s3",
+        "text": [
+          "Blended",
+          "to order."
+        ],
+        "key": "A clear glass blender jar full of bright pink strawberry banana smoothie spinning into a swirling vortex, the blender base on a white counter, close-up.",
+        "motion": "The blender is running on its own with the lid on: the pink smoothie inside spins fast in a deep swirling vortex, creamy and thick, small bubbles circling. Nothing is added, no hands, no one in the shot, nothing spills. The blender and the counter stay still. Static camera."
+      },
+      {
+        "id": "s4",
+        "text": [
+          "Poured",
+          "fresh."
+        ],
+        "key": "Thick pink strawberry smoothie pouring in a smooth stream from a tilted glass blender jar spout into a clear plastic cup, the cup half full, side view close-up.",
+        "motion": "Slow motion: the thick pink smoothie keeps pouring in a smooth ribbon and the clear plastic cup fills up toward the top. Static camera."
+      },
+      {
+        "id": "s5",
+        "text": [
+          "LoLo",
+          "16oz $10.50"
+        ],
+        "key": "A clear plastic smoothie cup filled with thick pink strawberry smoothie, a clear domed lid and a red-and-white striped straw, beads of cold condensation on the cup, fresh strawberries and banana beside it on a white counter, served fresh, hero product shot.",
+        "motion": "Gentle slow orbit around the smoothie cup, condensation droplets slide down the cup, soft light glints on the lid.",
+        "still": true
+      }
+    ],
+    "toast": [
+      {
+        "id": "u1",
+        "text": [
+          "Sourdough."
+        ],
+        "key": "A single a toasted slice of artisan sourdough bread, an irregular rustic oval shape with a dark blistered crust and an open airy crumb full of holes, falling toward an empty light wooden board on a white counter, a few crumbs in the air, three-quarter view, slow motion. Only one slice.",
+        "motion": "Slow motion: the sourdough slice drops and lands flat on the wooden board, crumbs bounce up and settle. Static camera."
+      },
+      {
+        "id": "u2",
+        "text": [
+          "Smashed avocado.",
+          "Tomato.",
+          "Chili oil."
+        ],
+        "key": "Deconstructed exploded view floating in mid-air above a light wooden board: at the bottom a toasted slice of artisan sourdough bread, an irregular rustic oval shape with a dark blistered crust and an open airy crumb full of holes; hovering above it a separate layer of chunky smashed green avocado; above that four slices of ripe red tomato; at the top a few drops of red chili oil and cracked pepper. Each layer floats separately with clear air between them, three-quarter side view.",
+        "motion": "The floating layers drop one after another and stack onto the sourdough toast: the smashed avocado lands first and settles, then the tomato slices land on top, then drops of chili oil fall onto them. Ends with the finished toast resting on the board. Static camera."
+      },
+      {
+        "id": "u3",
+        "text": [
+          "Kensho",
+          "$12"
+        ],
+        "key": "Close three-quarter view of a finished avocado toast on a toasted slice of artisan sourdough bread, an irregular rustic oval shape with a dark blistered crust and an open airy crumb full of holes: chunky smashed green avocado, overlapping slices of ripe tomato, a drizzle of red chili oil, on a light wooden board, flakes of sea salt falling from above.",
+        "motion": "Flakes of sea salt and cracked black pepper rain down gently and settle on the toast while the camera pushes in slowly."
+      },
+      {
+        "id": "u4",
+        "text": [
+          "Summit",
+          "$11"
+        ],
+        "key": "Deconstructed exploded view floating in mid-air above a light wooden board: at the bottom a toasted slice of artisan sourdough bread, an irregular rustic oval shape with a dark blistered crust and an open airy crumb full of holes; hovering above it a separate layer of chunky smashed green avocado; above that thin cucumber rounds; at the top fresh dill sprigs. Each layer floats separately with clear air between them, three-quarter side view.",
+        "motion": "The floating layers drop one after another and stack onto the sourdough toast: the smashed avocado lands first, then the cucumber rounds settle on top, then the dill sprigs drift down. Ends with the finished toast on the board. Static camera."
+      }
+    ]
+  }
+}
