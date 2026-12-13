@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 M = json.loads((ROOT / "menu.json").read_text(encoding="utf-8"))
 B = M["business"]
 E = html.escape
-VER = "21"
+VER = "23"
 
 
 # ---------- helpers ----------
@@ -81,14 +81,17 @@ LOADER = f'''<div class="loader" id="loader" aria-hidden="true">
     {citrus("ld-f ld-f3", "#e2264d", "#ffd0d8", "#ff6b86")}
     {LEAF.format(cls="ld-f ld-f4")}
     <svg class="ld-bottle" viewBox="0 0 200 464">
-      <defs><clipPath id="ld-clip"><path d="{BODY}"/></clipPath></defs>
+      <defs><clipPath id="ld-clip"><path d="{BODY}"/></clipPath>
+        <clipPath id="ld-level"><rect class="ld-lvl" x="0" y="470" width="200" height="480"/></clipPath></defs>
       <path d="{BODY}" fill="#ffffff"/>
-      <g clip-path="url(#ld-clip)"><g class="ld-fill">
-        <rect x="0" y="0" width="200" height="140" fill="#ff6b86"/>
-        <rect x="0" y="140" width="200" height="140" fill="#ffa94d"/>
-        <rect x="0" y="280" width="200" height="200" fill="#7ccf4a"/>
-        <path class="ld-wave" d="M-200 0 Q-150 -10 -100 0 T0 0 T100 0 T200 0 T300 0 T400 0 V12 H-200 Z" fill="#ff6b86"/>
-      </g></g>
+      <g clip-path="url(#ld-clip)">
+        <g clip-path="url(#ld-level)">
+          <rect x="0" y="0" width="200" height="150" fill="#ff6b86"/>
+          <rect x="0" y="150" width="200" height="140" fill="#ffa94d"/>
+          <rect x="0" y="290" width="200" height="190" fill="#7ccf4a"/>
+        </g>
+        <g class="ld-fill" transform="translate(0 470)"><path class="ld-wave" d="M-200 0 Q-150 -10 -100 0 T0 0 T100 0 T200 0 T300 0 T400 0 V8 H-200 Z" fill="#7ccf4a"/></g>
+      </g>
       <path d="{BODY}" fill="none" stroke="#10372a" stroke-width="5"/>
       <rect x="72" y="10" width="56" height="48" rx="8" fill="#10372a"/>
     </svg>
@@ -340,7 +343,7 @@ PAGE = f'''<!DOCTYPE html>
       <h2 id="lab-h">Cold-pressed juice</h2>
       <p>{E(J["note"])}. Every bottle {J["price"]}.</p>
     </header>
-    <p class="lab-hint" aria-live="polite"><span class="lh-count">1 of {len(J["items"])}</span><span class="lh-text">Scroll down for the next juice</span><span class="lh-arrow" aria-hidden="true"></span></p>
+    <p class="lab-hint" aria-live="polite"><span class="lh-count">1 of {len(J["items"])}</span><span class="lh-text">Scroll down for the next drink</span><span class="lh-arrow" aria-hidden="true"></span></p>
     <ol class="lab-rail" aria-label="Choose a juice">{lab_rail}</ol>
     <canvas class="lab-canvas" aria-hidden="true"></canvas>
     <div class="lab-bottle" aria-hidden="true">{bottle_svg("lab")}</div>

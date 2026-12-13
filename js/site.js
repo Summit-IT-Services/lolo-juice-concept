@@ -111,7 +111,7 @@
   /* ---------- loader: the bottle fills as the page loads, then juice floods the screen ---------- */
   const PHONE = matchMedia('(max-width: 760px)').matches;
   const heroFruit = $$(PHONE ? '.hs' : '.hf');
-  const fill = $('.ld-fill'), num = $('.ld-num span');
+  const fill = $('.ld-fill'), num = $('.ld-num span'), lvlRect = $('.ld-lvl'), wavePath = $('.ld-wave');
   const waits = [...heroFruit.map(im => im.complete ? Promise.resolve() : new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); })),
     document.fonts ? document.fonts.ready : Promise.resolve(),
     new Promise(r => { if (window.LOLO3D_HERO) r(); else window.addEventListener('lolo3d-hero', r, { once: true }); setTimeout(r, 3500); })];
@@ -120,13 +120,17 @@
   let shown = 0;
   const fillTick = () => {
     const goal = done / waits.length;
-    shown = Math.min(goal < 1 ? .94 : 1, shown + Math.max(.004, (goal - shown) * .08));
-    fill.setAttribute('transform', `translate(0 ${(470 * (1 - shown)).toFixed(1)})`);
+    shown = Math.min(goal < 1 ? .94 : 1, shown + Math.min(.016, Math.max(.003, (goal - shown) * .06)));
+    const lvl = 462 - 400 * shown;                       // the liquid rises from the base; layers pour in green, orange, pink
+    lvlRect.setAttribute('y', lvl.toFixed(1));
+    fill.setAttribute('transform', `translate(0 ${(lvl - 4).toFixed(1)})`);
+    wavePath.setAttribute('fill', lvl > 290 ? '#7ccf4a' : lvl > 150 ? '#ffa94d' : '#ff6b86');
+    wavePath.style.opacity = shown > .97 ? 0 : 1;
     num.textContent = Math.round(shown * 100);
     return shown;
   };
   G.ticker.add(fillTick);
-  const minTime = new Promise(r => setTimeout(r, 1400));
+  const minTime = new Promise(r => setTimeout(r, 2200));
   const safety = new Promise(r => setTimeout(r, 7000));   // never keep someone on the loader
   Promise.race([Promise.all([Promise.all(waits), minTime]), safety]).then(() => new Promise(r => {
     done = waits.length; const t = () => { if (shown >= .995) { G.ticker.remove(t); r(); } }; G.ticker.add(t);
@@ -187,7 +191,7 @@
       rail.forEach((b, k) => b.setAttribute('aria-current', k === i));
       if (hintCount) {
         hintCount.textContent = `${i + 1} of ${n}`;
-        hintText.textContent = i === n - 1 ? 'Keep scrolling for smoothies' : PHONE ? 'Scroll down or swipe for the next juice' : 'Scroll down for the next juice';
+        hintText.textContent = i === n - 1 ? 'Keep scrolling for smoothies' : 'Scroll down for the next drink';
       }
       if (prev >= 0) {
         G.to(panels[prev], { autoAlpha: 0, y: -24, duration: .28, ease: 'power2.in', overwrite: true });
@@ -213,13 +217,6 @@
     update(0);
     const goJuice = i => scrollToY(st.start + (st.end - st.start) * (Math.max(0, Math.min(n - 1, i)) / (n - 1)) + 2);
     rail.forEach((b, i) => b.addEventListener('click', () => goJuice(i)));
-    // a sideways swipe moves to the next / previous juice, the same as scrolling
-    let tx = 0, ty = 0;
-    pin.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
-    pin.addEventListener('touchend', e => {
-      const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) goJuice(cur + (dx < 0 ? 1 : -1));
-    }, { passive: true });
     groups.forEach(g => $$('.lf-i', g).forEach((im, k) => G.to(im, { rotate: `+=${k % 2 ? 8 : -8}`, yPercent: k % 2 ? -8 : 8, duration: 2.4 + k * .3, repeat: -1, yoyo: true, ease: 'sine.inOut' })));
   }
 
