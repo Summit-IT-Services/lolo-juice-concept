@@ -431,10 +431,16 @@ html:not(.js) .cup-canvas, .rm .cup-canvas, html:not(.js) .holo, .rm .holo, html
   .holo-price { font-size: 1.8rem; }
   .sm-body { padding-top: 8px; }
   .sm { scroll-margin-top: 50svh; }
-  .bw-head { top: calc(var(--nav-h) + 30px); right: var(--pad); }
-  .bw-track { padding-left: 8vw; gap: 10vw; }
-  .bw { grid-template-columns: 1fr; width: 80vw; gap: 10px; margin-top: 12vh; }
-  .bw-art { width: 74vw; }
+  /* phones: intro at the top, each bowl + its text anchored above the call bar, never under the intro */
+  .bw-head { top: calc(var(--nav-h) + 56px); right: var(--pad); }
+  .bw-head .note { font-size: .92rem; margin-top: 8px; }
+  .bw-track { padding-left: 8vw; gap: 10vw; align-items: flex-end; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .bw { grid-template-columns: 1fr; width: 76vw; gap: 6px; margin-top: 0; }
+  .bw-art { width: min(70vw, calc(100svh - 470px)); }
+  .bw-name { font-size: 2rem; }
+  .bw-price { font-size: 1.4rem; margin-top: 4px; }
+  .bw-ing { margin-top: 6px; font-size: .92rem; }
+  .lab-panels::before { display: none; }
   .custom, .reviews, .visit { grid-template-columns: 1fr; }
   .custom-stage { height: 90vw; order: 2; }
   .facts { grid-template-columns: 1fr; }

@@ -205,6 +205,7 @@ function juiceRing() {
   })();
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 3.6), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: .55, depthWrite: false, fog: false }));
   halo.position.set(0, 1.25, R - .9); scene.add(halo);
+  halo.visible = !MOBILE;   // iPhones draw this soft gradient with visible grain; phones show one bottle anyway
 
   const ring = new THREE.Group(); scene.add(ring);
   const shadowTex = softShadow();

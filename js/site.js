@@ -92,6 +92,8 @@
   const loader = $('#loader');
   if (!G || !ST || RM) { loader?.remove(); return; }
   G.registerPlugin(ST);
+  // Android/iOS address bars resize the screen while scrolling; ignoring that keeps the pinned sections locking in the right place
+  ST.config({ ignoreMobileResize: true });
 
   /* ---------- smooth scroll ---------- */
   const lenis = window.Lenis ? new Lenis({ lerp: .1, smoothWheel: true }) : null;
