@@ -65,6 +65,22 @@
     $$('button', size).forEach(x => { x.tabIndex = x.getAttribute('aria-checked') === 'true' ? 0 : -1; });
   }
 
+  /* ---------- promo reels: play muted when on screen; the play button restarts with sound ---------- */
+  const reels = $$('.reel video');
+  if ('IntersectionObserver' in window && !RM) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    }), { threshold: .5 });
+    reels.forEach(v => io.observe(v));
+  }
+  $$('.reel .pbtn').forEach(btn => btn.addEventListener('click', () => {
+    const fig = btn.closest('.reel'), v = $('video', fig);
+    reels.forEach(o => { if (o !== v) { o.muted = true; o.closest('.reel').classList.remove('sound'); } });
+    v.muted = false; v.currentTime = 0; v.play().catch(() => {}); fig.classList.add('sound');
+    v.onclick = () => { v.muted = !v.muted; fig.classList.toggle('sound', !v.muted); };
+  }));
+
   const loader = $('#loader');
   if (!G || !ST || RM) { loader?.remove(); return; }
   G.registerPlugin(ST);

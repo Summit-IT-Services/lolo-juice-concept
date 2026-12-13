@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 M = json.loads((ROOT / "menu.json").read_text(encoding="utf-8"))
 B = M["business"]
 E = html.escape
-VER = "5"
+VER = "6"
 
 
 # ---------- helpers ----------
@@ -256,6 +256,13 @@ reviews = "".join(f'''<figure class="rv"><blockquote><p>{E(r["quote"])}</p></blo
   <figcaption><span class="rv-who">{E(r["name"])}</span>, Google review, about the <a href="#{r["section"]}">{E(r["mentions"].lower())}</a></figcaption></figure>'''
                   for r in REV["items"])
 
+REELS = [("juice", "Cold-pressed juice reel"), ("smoothie", "Smoothie reel"), ("bowls", "Acai bowl reel")]
+reels = "".join(
+    f'<figure class="reel" style="--tilt:{t}deg"><video src="videos/promo-{k}.mp4" poster="videos/promo-{k}.jpg" muted playsinline loop preload="none" '
+    f'aria-label="{E(label)}"></video><button class="pbtn" type="button" aria-label="Play {E(label)} with sound"><span></span></button>'
+    f'<figcaption>{E(label)}</figcaption></figure>'
+    for (k, label), t in zip(REELS, (-3, 2, -2)))
+
 CATS = [("juice", "Juice"), ("shots", "Shots"), ("smoothies", "Smoothies"), ("bowls", "Acai bowls"),
         ("toasts", "Avocado toast"), ("greens", "Greens + grains"), ("other", "Other things")]
 cats = "".join(f'<li><a href="#{a}" data-cat="{a}">{b}</a></li>' for a, b in CATS)
@@ -395,6 +402,12 @@ PAGE = f'''<!DOCTYPE html>
     <p>Tell us what you want pressed. Order today and pick it up tomorrow on Main Street.</p>
     <div class="cta"><a class="btn btn-dark" href="{TEL}">Call to order</a><a class="btn btn-ghost-dark" href="{MAIL_CUSTOM}">Email your order</a></div>
   </div>
+</section>
+
+<section class="reels" id="reels" aria-labelledby="re-h">
+  {wave("w-reels")}
+  <header class="sec-head"><h2 class="h2" id="re-h">Fifteen seconds of fresh</h2><p class="note">Short promo reels made from this menu, ready for Instagram, TikTok and YouTube Shorts.</p></header>
+  <div class="reel-row">{reels}</div>
 </section>
 
 <section class="reviews" id="reviews" aria-labelledby="rv-h">

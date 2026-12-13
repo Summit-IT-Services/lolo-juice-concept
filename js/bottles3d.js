@@ -312,21 +312,11 @@ function heroBottle() {
 }
 
 /* ---------- 2. the smoothie cup ---------- */
-function smoothieCup() {
-  const stage = document.querySelector('.cup-stage'), canvas = document.querySelector('.cup-canvas');
-  if (!stage || !canvas) return;
-  const renderer = makeRenderer(canvas);
-  const scene = new THREE.Scene();
-  scene.environment = envFor(renderer);
-  const camera = new THREE.PerspectiveCamera(24, 1, .1, 50);
-  camera.position.set(0, 2.2, 8.2); camera.lookAt(0, 1.35, 0);
-  scene.add(new THREE.AmbientLight('#ffffff', .35));
-  const key = new THREE.DirectionalLight('#ffffff', 1.8); key.position.set(3, 6, 5); scene.add(key);
-  const fill = new THREE.PointLight('#ff9fbf', 10, 12, 1.8); fill.position.set(-2.5, 1.5, 2); scene.add(fill);
-
+/* the LoLo smoothie cup: clear cup, domed lid, striped straw, wordmark print; returns the group and its smoothie material */
+function makeCup() {
   const cupProfile = [V(0, 0), V(.43, 0), V(.47, .03), V(.63, 1.95), V(.66, 1.97), V(.66, 2.01)];
   const fillProfile = [V(0, .03), V(.42, .03), V(.455, .08), V(.6, 1.78), V(.5, 1.9), V(.3, 1.96), V(0, 1.98)];
-  const cup = new THREE.Group(); scene.add(cup);
+  const cup = new THREE.Group();
   const smoothieMat = new THREE.MeshPhysicalMaterial({ color: '#e8577a', roughness: .55, sheen: 1, sheenRoughness: .6, sheenColor: new THREE.Color('#ffffff') });
   const froth = (() => { // speckled texture so it reads as blended fruit, not plastic
     const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
@@ -359,6 +349,23 @@ function smoothieCup() {
     new THREE.MeshStandardMaterial({ map: printTex, transparent: true, roughness: .5, depthWrite: false }));
   print.position.y = 1.25; print.renderOrder = 2;
   cup.add(smoothie, print, cupMesh, lid, lidRim, straw);
+
+  return { cup, smoothieMat, smoothie };
+}
+
+function smoothieCup() {
+  const stage = document.querySelector('.cup-stage'), canvas = document.querySelector('.cup-canvas');
+  if (!stage || !canvas) return;
+  const renderer = makeRenderer(canvas);
+  const scene = new THREE.Scene();
+  scene.environment = envFor(renderer);
+  const camera = new THREE.PerspectiveCamera(24, 1, .1, 50);
+  camera.position.set(0, 2.2, 8.2); camera.lookAt(0, 1.35, 0);
+  scene.add(new THREE.AmbientLight('#ffffff', .35));
+  const key = new THREE.DirectionalLight('#ffffff', 1.8); key.position.set(3, 6, 5); scene.add(key);
+  const fill = new THREE.PointLight('#ff9fbf', 10, 12, 1.8); fill.position.set(-2.5, 1.5, 2); scene.add(fill);
+
+  const { cup, smoothieMat } = makeCup(); scene.add(cup);
 
   const shadowTex = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
@@ -435,7 +442,9 @@ function customTrio() {
   root.classList.add('has3d-trio');
 }
 
-if (ENABLED) {
+export { THREE, makeRenderer, envFor, makeBottle, makeCup, softShadow };
+
+if (ENABLED && !window.LOLO_PROMO) {
   // label text is drawn into textures, so the web fonts must be ready first
   await Promise.all(['700 50px "Bricolage Grotesque"', '600 60px Onest', '500 30px Onest'].map(f => document.fonts.load(f).catch(() => {})));
   for (const build of [heroBottle, juiceRing, smoothieCup, customTrio]) {
