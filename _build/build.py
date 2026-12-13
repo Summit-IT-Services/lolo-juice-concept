@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 M = json.loads((ROOT / "menu.json").read_text(encoding="utf-8"))
 B = M["business"]
 E = html.escape
-VER = "14"
+VER = "16"
 
 
 # ---------- helpers ----------

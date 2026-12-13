@@ -374,9 +374,13 @@ html:not(.js) .cup-canvas, .rm .cup-canvas, html:not(.js) .holo, .rm .holo, html
 
   .lab-head { top: calc(var(--nav-h) + 16px); right: var(--pad); }
   .lab-head p { font-size: .92rem; }
-  .lab-rail { left: 0; right: 0; bottom: auto; top: calc(var(--nav-h) + 92px); display: flex; justify-content: center; gap: 4px; }
-  .lab-rail button, .lab-rail button[aria-current="true"] { font-size: 0; gap: 0; padding: 10px 8px; transform: none; }
-  .lab-rail .dot { width: 12px; height: 12px; }
+  .lab-rail { left: 0; right: 0; top: auto; bottom: calc(80px + env(safe-area-inset-bottom) + 176px); display: flex; justify-content: center; gap: 0; }
+  .lab-rail button, .lab-rail button[aria-current="true"] { font-size: 0; gap: 0; padding: 8px 6px; transform: none; }
+  .lab-rail { z-index: 6; }
+  .lab-rail .dot { width: 8px; height: 8px; transform: none; opacity: .75; }
+  .lab-rail button[aria-current="true"] .dot { transform: scale(1.5); }
+  .lf-i { top: calc(50% + var(--y) * .62); }
+  .lf-i:nth-child(n+5) { display: none; }
   .lab-fruits { width: 100vw; top: 49%; }
   .lf-i { width: calc(56px * var(--s)); height: calc(56px * var(--s)); }
   .lab-panels { left: var(--pad); right: var(--pad); top: auto; bottom: calc(80px + env(safe-area-inset-bottom)); width: auto; height: 190px; transform: none; }
