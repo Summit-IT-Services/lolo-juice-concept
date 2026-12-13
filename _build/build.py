@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 M = json.loads((ROOT / "menu.json").read_text(encoding="utf-8"))
 B = M["business"]
 E = html.escape
-VER = "28"
+VER = "31"
 
 
 # ---------- helpers ----------
@@ -151,7 +151,7 @@ lab_json = json.dumps([{"n": j["name"], "c": j["color"], "g": j["glow"], "i": j[
 
 def dish(art_id, name, ing, price, alt, tilt=0, extra="", cls="dish"):
     ing_html = f'<p class="d-ing">{E(ing)}</p>' if ing else ""
-    return (f'<figure class="{cls}" style="--tilt:{tilt}deg"{extra}><div class="d-art">{art(art_id, alt)}</div>'
+    return (f'<figure class="{cls}" style="--tilt:{tilt}deg"{extra}><div class="d-art">{art(art_id, alt, sizes="(max-width: 760px) 120px, 28vw")}</div>'
             f'<figcaption><p class="d-top"><span class="d-name">{E(name)}</span><span class="d-price">{price}</span></p>{ing_html}</figcaption></figure>')
 
 
@@ -183,7 +183,7 @@ smoothies = "".join(smoothie(x) for x in M["smoothies"]["items"])
 boosters = " ".join(f'<p class="boost"><strong>{E(b["name"])} {b["price"]}</strong> {E(b["ing"])}</p>' for b in M["smoothies"]["boosters"])
 
 bowl_slides = "".join(f'''<article class="bw" style="--k:{k}">
-  <div class="bw-art">{art("bowl-" + b["name"].lower(), b["name"] + " acai bowl seen from above", sizes="(max-width: 760px) 80vw, 42vw")}</div>
+  <div class="bw-art">{art("bowl-" + b["name"].lower(), b["name"] + " acai bowl seen from above", sizes="(max-width: 760px) 300px, 42vw")}</div>
   <div class="bw-copy"><h3 class="bw-name">{E(b["name"])}</h3><p class="bw-price">{b["price"]}</p><p class="bw-ing">{E(ing_text(b["ing"]))}</p></div>
 </article>''' for k, b in enumerate(M["bowls"]["items"]))
 

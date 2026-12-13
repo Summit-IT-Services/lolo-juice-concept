@@ -263,7 +263,8 @@ function juiceRing() {
     bottles.forEach(({ b, a, holder }) => {
       const rel = ((a + ang) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
       const w = Math.pow(Math.max(0, Math.cos(rel)), 6);
-      const vis = 1 - Math.min(1, Math.max(0, (Math.abs(rel) - .95) / .4));
+      // phones show only the featured bottle (side bottles suggested swiping); desktop keeps the two neighbours
+      const vis = MOBILE ? 1 - Math.min(1, Math.max(0, (Math.abs(rel) - .22) / .4)) : 1 - Math.min(1, Math.max(0, (Math.abs(rel) - .95) / .4));
       holder.visible = vis > .01;
       b.scale.setScalar((.62 + .56 * w) * (.35 + .65 * vis));
       b.position.y = .06 * w + Math.sin(time * 1.4 + a * 3) * .025 * w;
