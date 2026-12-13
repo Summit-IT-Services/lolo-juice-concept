@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 M = json.loads((ROOT / "menu.json").read_text(encoding="utf-8"))
 B = M["business"]
 E = html.escape
-VER = "6"
+VER = "8"
 
 
 # ---------- helpers ----------
@@ -126,7 +126,7 @@ FRUIT = {"cucumber": "f-cucumber", "celery": "f-celery", "spinach": "f-spinach",
          "ginger root": "f-ginger", "parsley": "f-parsley", "apple": "f-apple", "carrot": "f-carrot", "beet": "f-beet",
          "orange": "f-orange", "pineapple": "f-pineapple", "grapefruit": "f-grapefruit", "pear": "f-pear"}
 # where ingredient cut-outs sit around the featured bottle (% of the stage), size and tilt
-SPOTS = [(-30, -22, 1.0, -14), (24, -34, .8, 18), (-36, 16, .85, 10), (26, 30, .9, -8), (-16, 40, .7, 24), (8, 44, .7, -20)]
+SPOTS = [(-40, -24, 1.0, -12), (30, -20, .8, 14), (-44, 10, .95, 10), (31, 18, .8, -10), (-36, 42, .85, -6), (27, 46, .72, 18)]
 
 lab_rail = "".join(
     f'<li><button type="button" data-i="{i}" style="--c:{j["color"]}"><span class="dot"></span>{E(j["name"])}</button></li>'

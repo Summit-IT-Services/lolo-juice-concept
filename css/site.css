@@ -139,9 +139,9 @@ html:not(.js) .loader, .rm .loader { display: none; }
 .lab-bottle { position: absolute; z-index: 2; left: 50%; top: 54%; height: min(64svh, 600px); transform: translate(-50%, -50%); }
 .lab-bottle .bottle { height: 100%; width: auto; }
 .has3d .lab-bottle { display: none; }
-.lab-fruits { position: absolute; z-index: 3; left: 47%; top: 53%; width: min(38vw, 540px); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+.lab-fruits { position: absolute; z-index: 3; left: 49%; top: 52%; width: min(40vw, 560px); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
 .lf { position: absolute; inset: 0; }
-.lf-i { position: absolute; left: calc(50% + var(--x)); top: calc(50% + var(--y)); width: calc(clamp(70px, 7.4vw, 124px) * var(--s)); height: auto;
+.lf-i { position: absolute; left: calc(50% + var(--x)); top: calc(50% + var(--y)); width: calc(clamp(64px, 6.4vw, 108px) * var(--s)); height: calc(clamp(64px, 6.4vw, 108px) * var(--s)); object-fit: contain;
   transform: translate(-50%, -50%) rotate(var(--r)); filter: var(--shadow); }
 .js:not(.rm) .lf-i { opacity: 0; }
 .lab-panels { position: absolute; z-index: 4; right: var(--pad); top: 50%; width: min(27vw, 400px); height: 320px; transform: translateY(-40%); }
@@ -344,8 +344,8 @@ html:not(.js) .cup-canvas, .rm .cup-canvas, html:not(.js) .holo, .rm .holo, html
   .lab-rail { left: var(--pad); right: var(--pad); bottom: auto; top: calc(var(--nav-h) + 100px); display: flex; }
   .lab-rail button { font-size: 0; padding: 10px 6px; }
   .lab-rail .dot { width: 13px; height: 13px; }
-  .lab-fruits { width: 100vw; top: 43%; }
-  .lf-i { width: calc(62px * var(--s)); }
+  .lab-fruits { width: 100vw; top: 49%; }
+  .lf-i { width: calc(56px * var(--s)); height: calc(56px * var(--s)); }
   .lab-panels { left: var(--pad); right: var(--pad); top: auto; bottom: calc(80px + env(safe-area-inset-bottom)); width: auto; height: 190px; transform: none; }
   .lp { inset: auto 0 0 0; }
   .lp-name { font-size: 2.4rem; }

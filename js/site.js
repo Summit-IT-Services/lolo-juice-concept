@@ -170,11 +170,11 @@
       rail.forEach((b, k) => b.setAttribute('aria-current', k === i));
       if (prev >= 0) {
         G.to(panels[prev], { autoAlpha: 0, y: -24, duration: .28, ease: 'power2.in', overwrite: true });
-        G.to($$('.lf-i', groups[prev]), { opacity: 0, scale: .4, x: (k, el) => xOf(el) * 4, y: -40, duration: .4, ease: 'power2.in', overwrite: 'auto' });
+        G.to($$('.lf-i', groups[prev]), { opacity: 0, scale: .3, x: (k, el) => xOf(el) * 3, duration: .22, ease: 'power2.in', overwrite: 'auto' });
       }
       G.fromTo(panels[i], { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'power3.out', overwrite: true, delay: prev >= 0 ? .12 : 0 });
-      G.fromTo($$('.lf-i', groups[i]), { opacity: 0, scale: .2, x: (k, el) => -xOf(el) * 3.2, y: 30 },
-        { opacity: 1, scale: 1, x: 0, y: 0, duration: .9, stagger: .06, ease: 'back.out(1.7)', overwrite: 'auto', delay: .1 });
+      G.fromTo($$('.lf-i', groups[i]), { opacity: 0, scale: .2, x: (k, el) => xOf(el) * 2.4, y: 20 },
+        { opacity: 1, scale: 1, x: 0, y: 0, duration: .8, stagger: .05, ease: 'back.out(1.6)', overwrite: 'auto', delay: .28 });
     };
     const ease = G.parseEase('power2.inOut');
     const update = p => {

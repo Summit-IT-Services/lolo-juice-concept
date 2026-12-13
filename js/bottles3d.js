@@ -112,11 +112,11 @@ const backGlass = makeGlass(.0, .25); backGlass.side = THREE.BackSide;   // the 
 
 /* juice: saturated colour that darkens toward the edges so it reads as a rounded body of liquid */
 function makeLiquid(color) {
-  const m = new THREE.MeshPhysicalMaterial({ color, roughness: .16, clearcoat: .6, clearcoatRoughness: .1, sheen: .3, sheenColor: new THREE.Color('#ffffff') });
+  const m = new THREE.MeshPhysicalMaterial({ color, roughness: .12, clearcoat: .8, clearcoatRoughness: .06, emissive: new THREE.Color(color), emissiveIntensity: .06 });
   m.onBeforeCompile = sh => {
     sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', `
       float ndvL = clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);
-      gl_FragColor.rgb *= mix(0.5, 1.12, pow(ndvL, 0.6));
+      gl_FragColor.rgb *= mix(0.58, 1.06, pow(ndvL, 0.55));
       #include <dithering_fragment>`);
   };
   return m;
@@ -227,20 +227,27 @@ function juiceRing() {
 
   // a ring of text orbits the featured bottle: its price
   const bandTex = (() => {
-    const c = document.createElement('canvas'); c.width = 2048; c.height = 96; const g = c.getContext('2d');
-    g.font = '800 50px "Bricolage Grotesque", Onest'; g.fillStyle = '#fff'; g.textBaseline = 'middle';
-    const s = window.LABPRICE + '   12oz   cold-pressed in Breckenridge   ';
-    let x = 10; const w = g.measureText(s).width;
-    while (x < 2048) { g.fillText(s, x, 50); x += w; }
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d');
+    g.font = '800 92px "Bricolage Grotesque", Onest'; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.textAlign = 'center';
+    g.fillText(window.LABPRICE + ' · 12oz', 512, 68);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   })();
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, .12, 128, 1, true),
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(.36, .36, .13, 96, 1, true, -.42 * Math.PI, .84 * Math.PI),
     new THREE.MeshBasicMaterial({ map: bandTex, color: col, transparent: true, side: THREE.FrontSide, depthWrite: false, alphaTest: .05 }));
-  band.position.set(0, 1.98, R); band.rotation.x = .16; band.rotation.z = -.06; scene.add(band);
+  band.position.set(0, 2.36, R); band.rotation.x = .08; scene.add(band);
+  // juice-coloured light pool under the featured bottle, like light passing through the juice
+  const poolTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.35, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c);
+  })();
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.5), new THREE.MeshBasicMaterial({ map: poolTex, color: col, transparent: true, opacity: .55, depthWrite: false, fog: false }));
+  pool.rotation.x = -Math.PI / 2; pool.position.set(.25, .005, R + .35); scene.add(pool);
 
   let ang = 0, angV = 0, mx = 0, my = 0, tmx = 0, tmy = 0, last = 0, time = 0;
   pin.addEventListener('pointermove', e => { tmx = (e.clientX / innerWidth - .5); tmy = (e.clientY / innerHeight - .5); });
-  const resize = () => fit(renderer, camera, pin, 0, MOBILE ? .1 : 0);
+  const resize = () => fit(renderer, camera, pin, 0, MOBILE ? .03 : 0);
   resize(); addEventListener('resize', resize);
   const tmp = new THREE.Color();
 
@@ -252,21 +259,22 @@ function juiceRing() {
     ang += angV * dt;
     ring.rotation.y = ang;
     const settle = 1 - Math.min(1, Math.abs(S.f - Math.round(S.f)) * 3.2);
-    bottles.forEach(({ b, a }) => {
+    bottles.forEach(({ b, a, holder }) => {
       const rel = ((a + ang) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
       const w = Math.pow(Math.max(0, Math.cos(rel)), 6);
-      b.scale.setScalar(.64 + .54 * w);
+      const vis = 1 - Math.min(1, Math.max(0, (Math.abs(rel) - .95) / .4));
+      holder.visible = vis > .01;
+      b.scale.setScalar((.62 + .56 * w) * (.35 + .65 * vis));
       b.position.y = .06 * w + Math.sin(time * 1.4 + a * 3) * .025 * w;
       b.rotation.y = w * Math.sin(time * .55) * .42;
       b.rotation.z = -angV * .05 * w;
     });
     tmp.set(S.glow); col.lerp(tmp, .12);
-    [pad, pad2].forEach(m => m.material.color.copy(col));
+    [pad, pad2, pool].forEach(m => m.material.color.copy(col));
     band.material.color.copy(col).multiplyScalar(.55);          // darker than the juice so it reads on the pastel page
     halo.material.color.copy(col).lerp(WHITE, .35);
     halo.lookAt(camera.position);
     tmp.set(S.tint || '#e9f7d9'); fogCol.lerp(tmp, .2); scene.fog.color.copy(fogCol);
-    band.rotation.y += dt * .35;
     band.material.opacity = settle;
     pad.scale.setScalar(.92 + .08 * settle);
     mx += (tmx - mx) * .06; my += (tmy - my) * .06;
