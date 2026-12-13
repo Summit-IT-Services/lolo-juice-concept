@@ -290,6 +290,9 @@ function heroBottle() {
   const stage = document.querySelector('.hero-stage'), canvas = document.querySelector('.hero-canvas');
   const D = window.LAB || [];
   if (!stage || !canvas || !D.length) return;
+  if (MOBILE) {   // phones show the menu spread in the hero; the first bottle appears in the juice section
+    window.LOLO3D_HERO = true; window.dispatchEvent(new Event('lolo3d-hero')); return;
+  }
   const renderer = makeRenderer(canvas);
   const scene = new THREE.Scene();
   scene.environment = envFor(renderer);

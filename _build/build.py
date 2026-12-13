@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 M = json.loads((ROOT / "menu.json").read_text(encoding="utf-8"))
 B = M["business"]
 E = html.escape
-VER = "8"
+VER = "11"
 
 
 # ---------- helpers ----------
@@ -320,6 +320,15 @@ PAGE = f'''<!DOCTYPE html>
     <canvas class="hero-canvas"></canvas>
     <div class="hero-fallback">{bottle_svg("hero")}</div>
     {hero_fruit}
+    <div class="hero-spread" aria-hidden="true">
+      {art("bowl-beyond", "", "hs hs-bowl", sizes="90vw", eager=True)}
+      {art("toast-summit", "", "hs hs-toast", sizes="40vw", eager=True)}
+      {art("glass-orange", "", "hs hs-glass", sizes="40vw", eager=True)}
+      {art("f-strawberry", "", "hs hs-f1", sizes="80px", eager=True)}
+      {art("f-lemon", "", "hs hs-f2", sizes="80px", eager=True)}
+      {art("f-mint", "", "hs hs-f3", sizes="80px", eager=True)}
+      {art("f-blueberry", "", "hs hs-f4", sizes="80px", eager=True)}
+    </div>
   </div>
   {wave("w-hero")}
 </section>

@@ -35,14 +35,22 @@
     cupStage?.style.setProperty('--cup', smCur.dataset.color);
     if (animate && G && !RM) G.fromTo(holo, { y: -10, rotate: -4, scale: .94 }, { y: 0, rotate: 3, scale: 1, duration: .6, ease: 'back.out(2.4)', overwrite: true });
   };
+  const selectSm = li => {
+    if (smCur === li) return;
+    smCur = li; smItems.forEach(x => x.classList.toggle('cur', x === li));
+    window.CUP?.set(li.dataset.color); paintHolo();
+  };
   smItems.forEach(li => {
-    const go = () => {
-      if (smCur === li) return;
-      smCur = li; smItems.forEach(x => x.classList.toggle('cur', x === li));
-      window.CUP?.set(li.dataset.color); paintHolo();
-    };
+    const go = () => selectSm(li);
     li.addEventListener('mouseenter', go); li.addEventListener('focus', go); li.addEventListener('click', go);
   });
+
+  /* menu rows: cut-outs pop in when the row comes on screen */
+  const dishes = $$('.dish');
+  if ('IntersectionObserver' in window) {
+    const dio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); dio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    dishes.forEach(d => { d.style.setProperty('--d', `${([...d.parentElement.children].indexOf(d) % 3) * .08}s`); dio.observe(d); });
+  } else dishes.forEach(d => d.classList.add('in'));
   smItems[0]?.classList.add('cur'); paintHolo(false);
   if (size) {
     const pick = b => {
@@ -101,11 +109,12 @@
   }));
 
   /* ---------- loader: the bottle fills as the page loads, then juice floods the screen ---------- */
-  const heroFruit = $$('.hf');
+  const PHONE = matchMedia('(max-width: 760px)').matches;
+  const heroFruit = $$(PHONE ? '.hs' : '.hf');
   const fill = $('.ld-fill'), num = $('.ld-num span');
   const waits = [...heroFruit.map(im => im.complete ? Promise.resolve() : new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); })),
     document.fonts ? document.fonts.ready : Promise.resolve(),
-    new Promise(r => { if (window.LOLO3D_HERO) r(); else window.addEventListener('lolo3d-hero', r, { once: true }); setTimeout(r, 5000); })];
+    new Promise(r => { if (window.LOLO3D_HERO) r(); else window.addEventListener('lolo3d-hero', r, { once: true }); setTimeout(r, 3500); })];
   let done = 0;
   waits.forEach(p => p.then(() => { done++; }));
   let shown = 0;
@@ -118,8 +127,9 @@
   };
   G.ticker.add(fillTick);
   const minTime = new Promise(r => setTimeout(r, 1400));
-  Promise.all([Promise.all(waits), minTime]).then(() => new Promise(r => {
-    const t = () => { if (shown >= .995) { G.ticker.remove(t); r(); } }; G.ticker.add(t);
+  const safety = new Promise(r => setTimeout(r, 7000));   // never keep someone on the loader
+  Promise.race([Promise.all([Promise.all(waits), minTime]), safety]).then(() => new Promise(r => {
+    done = waits.length; const t = () => { if (shown >= .995) { G.ticker.remove(t); r(); } }; G.ticker.add(t);
   })).then(() => {
     G.ticker.remove(fillTick);
     num.textContent = '100';
@@ -137,7 +147,8 @@
     tl.from('.hero-title .ln > span', { yPercent: 115, duration: 1.1, stagger: .09 }, .1)
       .from(['.hero-place', '.hero-sub', '.cta'], { opacity: 0, y: 24, duration: .9, stagger: .08 }, .35)
       .from('.hero-canvas, .hero-fallback', { opacity: 0, scale: .85, duration: 1.2 }, 0)
-      .from(heroFruit, { left: '50%', top: '50%', scale: 0, opacity: 0, duration: 1.3, stagger: .06, ease: 'back.out(1.5)' }, .2);
+      .from(heroFruit, PHONE ? { y: 140, scale: .4, opacity: 0, duration: 1.2, stagger: .07, ease: 'back.out(1.4)' }
+                             : { left: '50%', top: '50%', scale: 0, opacity: 0, duration: 1.3, stagger: .06, ease: 'back.out(1.5)' }, .2);
     return tl;
   }
 
@@ -151,10 +162,15 @@
   /* ---------- hero parallax: fruit drifts with the pointer and the scroll, deeper pieces move less ---------- */
   const hp = { mx: 0, my: 0, s: 0 };
   $('.hero').addEventListener('pointermove', e => { hp.mx = e.clientX / innerWidth - .5; hp.my = e.clientY / innerHeight - .5; });
-  const setters = heroFruit.map(f => ({ d: +f.dataset.depth, x: G.quickTo(f, 'x', { duration: 1.2, ease: 'power3' }), y: G.quickTo(f, 'y', { duration: 1.2, ease: 'power3' }) }));
+  const setters = $$('.hf').map(f => ({ d: +f.dataset.depth, x: G.quickTo(f, 'x', { duration: 1.2, ease: 'power3' }), y: G.quickTo(f, 'y', { duration: 1.2, ease: 'power3' }) }));
   ST.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onUpdate: s => { hp.s = s.progress; } });
   G.ticker.add(() => setters.forEach(s => { s.x(hp.mx * 60 * s.d); s.y(hp.my * 40 * s.d - hp.s * 260 * s.d); }));
   G.to('.hero-copy', { y: -80, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (PHONE) {   // the spread drifts apart as you scroll past it, the bowl keeps turning
+    G.to('.hs-toast', { x: -60, y: -40, rotate: -16, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    G.to('.hs-glass', { x: 60, y: -60, rotate: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    G.to('.hs-bowl', { rotate: 140, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  }
 
   /* ---------- juice lab ---------- */
   const D = window.LAB || [], n = D.length;
@@ -210,8 +226,12 @@
     h.innerHTML = words.map(w => `<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ');
     G.from($$('.w > span', h), { yPercent: 115, duration: 1, stagger: .07, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
   });
-  $$('.row').forEach(row => G.from($$('.d-art img', row), { y: 80, scale: .7, opacity: 0, duration: 1.1, stagger: .08, ease: 'back.out(1.4)',
-    scrollTrigger: { trigger: row, start: 'top 82%' } }));
+  /* phones: as each smoothie crosses the middle of the screen it is poured into the pinned cup */
+  if (PHONE && 'IntersectionObserver' in window) {
+    // a thin line across the screen at ~62% height: the smoothie touching it is the one in the cup
+    const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) selectSm(e.target); }), { rootMargin: '-62% 0px -37% 0px' });
+    smItems.forEach(li => sio.observe(li));
+  }
   $$('.cf').forEach((f, k) => G.fromTo(f, { y: 60 * (k % 2 ? 1 : -1) }, { y: -60 * (k % 2 ? 1 : -1), ease: 'none',
     scrollTrigger: { trigger: '.custom', start: 'top bottom', end: 'bottom top', scrub: true } }));
 
