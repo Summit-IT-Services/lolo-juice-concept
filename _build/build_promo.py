@@ -39,10 +39,35 @@ for k, (n, c) in enumerate(SM):
     fr = "".join(cut(f, "fr", f"left:{RING[i][0]}px;top:{RING[i][1]}px;width:{RING[i][2]}px;--r:{RING[i][3]}deg") for i, f in enumerate(SM_FRUIT[n]))
     sm_html += f'''<div class="slide s{k}" style="--c:{c}"><div class="txt"><h2 class="name">{E(n)}</h2><p class="ing">{E(B.ing_text(x["ing"]))}</p></div>{fr}</div>'''
 
-bowl_html = "".join(f'''<div class="bslide b{k}"><img class="bowl" src="../art/bowl-{b["name"].lower()}.webp" alt="">
-  <h2 class="name">{E(b["name"])}</h2><p class="price"><span class="num">{b["price"]}</span></p><p class="ing">{E(B.ing_text(b["ing"]))}</p></div>'''
-                    for k, b in enumerate(bowls))
-bowl_end = "".join(f'<img class="mini m{k}" src="../art/bowl-{b["name"].lower()}-s.webp" alt="">' for k, b in enumerate(bowls))
+SHOT_ART = {"Wellness": "shot-wellness", "Turmeric Allay": "shot-turmeric", "ACV": "shot-acv", "Wheatgrass": "shot-wheatgrass"}
+SLIDES = {   # variant: (title, items as (art, name, price, ingredients), end headline, end line)
+    "bowls": ("Acai bowls", [("bowl-" + b["name"].lower(), b["name"], b["price"], B.ing_text(b["ing"])) for b in bowls],
+              "Five acai bowls", "From $16, house-made granola on every one"),
+    "toast": ("Avocado toast", [("toast-" + t["name"].lower(), t["name"], t["price"], B.ing_text(t["ing"])) for t in M["toasts"]["items"]],
+              "Six avocado toasts", "On sourdough, from $10"),
+    "greens": ("Greens + grains", [("greens-" + g["name"].lower(), g["name"], g["price"], B.ing_text(g["ing"])) for g in M["greens"]["items"]],
+               "Greens + grains", "Mixed greens and quinoa, from $16"),
+    "shots": ("Juice shots", [(SHOT_ART[s["name"]], s["name"], s["price"], B.ing_text(s["ing"])) for s in M["shots"]["items"]],
+              "Four juice shots", "2oz, $6 each"),
+}
+
+
+def mini_spots(n):
+    """Small cut-outs for the end card, spread over two loose rows under the address."""
+    top = [(170 + i * (740 / max(1, (n + 1) // 2 - 1 or 1)), 210) for i in range((n + 1) // 2)]
+    bot = [(290 + i * (500 / max(1, n // 2 - 1 or 1)), 430) for i in range(n // 2)]
+    return (top + bot)[:n]
+
+
+slides_html = ""
+for key, (title, its, end_h, end_p) in SLIDES.items():
+    body = "".join(f'''<div class="bslide b{k}"><img class="bowl" src="../art/{a}.webp" alt="">
+  <h2 class="name">{E(n)}</h2><p class="price"><span class="num">{p}</span></p><p class="ing">{E(ing)}</p></div>''' for k, (a, n, p, ing) in enumerate(its))
+    minis = "".join(f'<img class="mini" src="../art/{a}-s.webp" alt="" style="left:{x:.0f}px;top:{y:.0f}px">' for (a, *_), (x, y) in zip(its, mini_spots(len(its))))
+    slides_html += f'''<div class="v-slides v-{key}">
+    <h2 class="bw-title">{E(title)}</h2>{body}
+    <div class="end"><h2 class="end-h">{E(end_h)}</h2><p class="end-p">{E(end_p)}</p><div class="minis">{minis}</div></div>
+  </div>'''
 
 BIZ = M["business"]
 PAGE = f'''<!DOCTYPE html>
@@ -70,10 +95,7 @@ window.SM = {json.dumps(SM)};</script>
     <div class="end"><h2 class="end-h">Ten real fruit smoothies</h2><p class="end-p">16oz $10.50, 24oz $12.50</p></div>
   </div>
 
-  <div class="v-bowls">
-    <h2 class="bw-title">Acai bowls</h2>{bowl_html}
-    <div class="end"><h2 class="end-h">Five acai bowls</h2><p class="end-p">From $16, house-made granola on every one</p><div class="minis">{bowl_end}</div></div>
-  </div>
+  {slides_html}
 
   <div class="foot"><p class="addr">{E(BIZ["street"].replace(". B4b", ""))}, Breckenridge</p><p class="hours">Open {E(BIZ["hours_text"])}</p></div>
   <div class="flood"></div>

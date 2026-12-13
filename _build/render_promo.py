@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FFB = r"D:\FaithStudio\tools\ffmpeg-9.0.2-essentials_build\bin"
 FF, VPY = FFB + r"\ffmpeg.exe", r"D:\FaithStudio\pipeline\.venv\Scripts\python.exe"
-BEDS = {"juice": "bakery_s31.wav", "smoothie": "salon_s31.wav", "bowls": "bakery_s7.wav"}
+BEDS = {"juice": "bakery_s31.wav", "smoothie": "salon_s31.wav", "bowls": "bakery_s7.wav", "toast": "photo_s31.wav", "greens": "salon_s7.wav", "shots": "realestate_s31.wav"}
 MUSIC = pathlib.Path(r"C:\Users\Owner\summit-web-services\videos\_music")
 v = sys.argv[1]; preview = "--preview" in sys.argv
 FPS = 30
@@ -21,7 +21,7 @@ with sync_playwright() as p:
     pg.goto(f"http://127.0.0.1:8799/pitch-lolo-juice/promo/?v={v}", wait_until="networkidle")
     pg.wait_for_function("window.READY === true", timeout=30000); pg.wait_for_timeout(500)
     dur = pg.evaluate("window.DUR")
-    times = [1.0, 3.5, 6.5, 9.5, 12.0, 14.5] if preview else [i / FPS for i in range(int(dur * FPS))]
+    times = [1.0, 3.0, 5.2, 7.4, 9.6, 12.0, 14.0, dur - .4] if preview else [i / FPS for i in range(int(dur * FPS))]
     for i, t in enumerate(times):
         pg.evaluate(f"window.seek({t})")
         pg.screenshot(path=str(frames / f"f{i:05d}.jpg"), type="jpeg", quality=94)

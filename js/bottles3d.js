@@ -453,7 +453,7 @@ function customTrio() {
   root.classList.add('has3d-trio');
 }
 
-export { THREE, makeRenderer, envFor, makeBottle, makeCup, softShadow };
+export { THREE, makeRenderer, envFor, makeBottle, makeCup, softShadow, makeGlass, makeLiquid };
 
 if (ENABLED && !window.LOLO_PROMO) {
   // label text is drawn into textures, so the web fonts must be ready first

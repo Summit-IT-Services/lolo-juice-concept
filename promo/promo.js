@@ -34,7 +34,9 @@ let DUR = 15;
 
 /* the opening every reel shares: logo pops, a short line, then it clears for the product */
 const KICK = { juice: ['Pressed this morning', 'on Main Street, Breckenridge'], smoothie: ['Real fruit, blended to order', 'on Main Street, Breckenridge'],
-  bowls: ['Acai bowls, built by hand', 'on Main Street, Breckenridge'] }[V];
+  bowls: ['Acai bowls, built by hand', 'on Main Street, Breckenridge'],
+  toast: ['Avocado toast on sourdough', 'on Main Street, Breckenridge'], greens: ['Greens and quinoa bowls', 'on Main Street, Breckenridge'],
+  shots: ['One quick hit', 'ginger, turmeric, vinegar, wheatgrass'] }[V];
 $$('.kicker span').forEach((s, i) => { s.textContent = KICK[i]; });
 tl.from('.p-logo', { scale: 0, rotate: -30, duration: .7, ease: 'back.out(2)' }, .1)
   .from('.kicker span', { y: 60, opacity: 0, duration: .6, stagger: .15, ease: 'power3.out' }, .3)
@@ -113,33 +115,35 @@ if (V === 'smoothie') {
     const s = 1 + .22 * big;
     const endP = eOut(prog(t, END, END + .8));
     cup.scale.set(1 + (s - 1) * .35, s, 1 + (s - 1) * .35);
-    grp.scale.setScalar(.8 - .25 * endP);
-    grp.position.set(X * (1 - endP), 4.5 * (1 - eBounce(drop)) - .25 - .75 * endP, 0);
+    grp.scale.setScalar(.72 - .2 * endP);
+    grp.position.set(X * (1 - endP), 4.5 * (1 - eBounce(drop)) - .62 - .4 * endP, 0);
     cup.rotation.y = t * .5;
     cup.rotation.z = Math.sin(t * 9) * .02 * (prog(t, IN[1] - .3, IN[1] + .4) % 1 + prog(t, BIG, BIG + .5) % 1);
   };
 }
 
-if (V === 'bowls') {
-  DUR = 16;
-  const N = $$('.bslide').length, IN = k => 1.5 + 2.15 * k, END = IN(N) + .1;
-  tl.to('.bw-title', { opacity: 1, duration: .01 }, 1.5).from('.bw-title', { y: 60, duration: .5, ease: 'power3.out' }, 1.5)
-    .to('.stage', { '--tint': '#f1e6f6', duration: .6 }, 1.4)
-    .to('.bw-title', { opacity: 0, y: -40, duration: .3 }, END - .4);
+if (['bowls', 'toast', 'greens', 'shots'].includes(V)) {
+  const N = $$(`.v-${V} .bslide`).length, IN = k => 1.5 + 2.15 * k, END = IN(N) + .1;
+  DUR = END + 3.7;
+  const TINT = { bowls: '#f1e6f6', toast: '#f3eedf', greens: '#e6f4dc', shots: '#fff1cf' }[V];
+  const title = `.v-${V} .bw-title`;
+  tl.to(title, { opacity: 1, duration: .01 }, 1.5).from(title, { y: 60, duration: .5, ease: 'power3.out' }, 1.5)
+    .to('.stage', { '--tint': TINT, duration: .6 }, 1.4)
+    .to(title, { opacity: 0, y: -40, duration: .3 }, END - .4);
   for (let k = 0; k < N; k++) {
-    const s = `.b${k}`, a = IN(k), o = a + 1.95;
+    const s = `.v-${V} .b${k}`, a = IN(k), o = a + 1.95, spin = V === 'bowls' || V === 'greens';
     tl.set(s, { opacity: 1 }, a)
-      .fromTo(`${s} .bowl`, { x: 900, rotate: -140 }, { x: 0, rotate: 0, duration: .75, ease: 'power3.out' }, a)
-      .to(`${s} .bowl`, { rotate: 40, duration: 1.2, ease: 'none' }, a + .75)
+      .fromTo(`${s} .bowl`, { x: 900, rotate: spin ? -140 : 20 }, { x: 0, rotate: 0, duration: .75, ease: 'power3.out' }, a)
+      .to(`${s} .bowl`, { rotate: spin ? 40 : -4, y: spin ? 0 : -18, duration: 1.2, ease: 'none' }, a + .75)
       .from(`${s} .name`, { y: 60, opacity: 0, duration: .45, ease: 'power3.out' }, a + .2)
       .from(`${s} .price`, { scale: .6, opacity: 0, transformOrigin: '0% 50%', duration: .45, ease: 'back.out(2.2)' }, a + .3)
       .from(`${s} .ing`, { y: 20, opacity: 0, duration: .4 }, a + .35)
-      .to(`${s} .bowl`, { x: -900, rotate: 180, duration: .5, ease: 'power2.in' }, o - .3)
+      .to(`${s} .bowl`, { x: -900, rotate: spin ? 180 : -20, duration: .5, ease: 'power2.in' }, o - .3)
       .to(`${s} .name, ${s} .price, ${s} .ing`, { opacity: 0, y: -30, duration: .25 }, o - .3)
       .set(s, { opacity: 0 }, o + .25);
   }
   endCard(END);
-  tl.from('.mini', { scale: 0, rotate: -90, duration: .7, stagger: .08, ease: 'back.out(1.8)' }, END + .2);
+  tl.from(`.v-${V} .mini`, { scale: 0, rotate: -90, duration: .7, stagger: .08, ease: 'back.out(1.8)' }, END + .2);
   update3D = () => {};
 }
 
