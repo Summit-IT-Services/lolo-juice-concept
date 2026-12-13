@@ -177,6 +177,7 @@
   const lab = $('.lab'), pin = $('.lab-pin');
   if (lab && n) {
     const panels = $$('.lp'), rail = $$('.lab-rail button'), meter = $('.lab-meter span'), groups = $$('.lf');
+    const hintCount = $('.lh-count'), hintText = $('.lh-text');
     const tintOf = c => G.utils.interpolate(c, '#ffffff', .84);
     const xOf = el => parseFloat(el.style.getPropertyValue('--x')) || 0;
     let cur = -1;
@@ -184,6 +185,10 @@
       if (i === cur) return;
       const prev = cur; cur = i;
       rail.forEach((b, k) => b.setAttribute('aria-current', k === i));
+      if (hintCount) {
+        hintCount.textContent = `${i + 1} of ${n}`;
+        hintText.textContent = i === n - 1 ? 'Keep scrolling for smoothies' : PHONE ? 'Scroll down or swipe for the next juice' : 'Scroll down for the next juice';
+      }
       if (prev >= 0) {
         G.to(panels[prev], { autoAlpha: 0, y: -24, duration: .28, ease: 'power2.in', overwrite: true });
         G.to($$('.lf-i', groups[prev]), { opacity: 0, scale: .3, x: (k, el) => xOf(el) * 3, duration: .22, ease: 'power2.in', overwrite: 'auto' });
@@ -206,7 +211,15 @@
     const st = ST.create({ trigger: lab, pin, start: 'top top', end: () => '+=' + innerHeight * n * .7, scrub: true, anticipatePin: 1,
       onUpdate: s => update(s.progress), onRefresh: s => update(s.progress) });
     update(0);
-    rail.forEach((b, i) => b.addEventListener('click', () => scrollToY(st.start + (st.end - st.start) * (i / (n - 1)) + 2)));
+    const goJuice = i => scrollToY(st.start + (st.end - st.start) * (Math.max(0, Math.min(n - 1, i)) / (n - 1)) + 2);
+    rail.forEach((b, i) => b.addEventListener('click', () => goJuice(i)));
+    // a sideways swipe moves to the next / previous juice, the same as scrolling
+    let tx = 0, ty = 0;
+    pin.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    pin.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) goJuice(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
     groups.forEach(g => $$('.lf-i', g).forEach((im, k) => G.to(im, { rotate: `+=${k % 2 ? 8 : -8}`, yPercent: k % 2 ? -8 : 8, duration: 2.4 + k * .3, repeat: -1, yoyo: true, ease: 'sine.inOut' })));
   }
 

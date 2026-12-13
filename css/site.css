@@ -135,6 +135,11 @@ html:not(.js) .loader, .rm .loader { display: none; }
 .lab-rail button:hover { color: var(--ink); }
 .lab-rail button[aria-current="true"] { color: var(--ink); font-weight: 600; }
 .lab-rail button[aria-current="true"] .dot { transform: scale(1.3); opacity: 1; }
+.lab-hint { position: absolute; z-index: 5; left: var(--pad); top: calc(var(--nav-h) + 128px); display: flex; align-items: center; gap: 10px;
+  font-size: .9rem; color: var(--muted); }
+.lh-count { font-weight: 700; color: var(--ink); padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 22%, #fff); transition: background-color .4s; }
+.lh-arrow { width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { translate: 0 -3px; } 50% { translate: 0 3px; } }
 .lab-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; display: block; }
 .lab-bottle { position: absolute; z-index: 2; left: 50%; top: 54%; height: min(64svh, 600px); transform: translate(-50%, -50%); }
 .lab-bottle .bottle { height: 100%; width: auto; }
@@ -310,7 +315,7 @@ html:not(.js) .loader, .rm .loader { display: none; }
 /* ---------- static fallback: no JS or reduced motion ---------- */
 html:not(.js) .lab-pin, .rm .lab-pin { height: auto; min-height: 0; padding: calc(var(--nav-h) + 40px) var(--pad) 90px; }
 html:not(.js) .lab-head, .rm .lab-head { position: static; }
-html:not(.js) .lab-rail, .rm .lab-rail, html:not(.js) .lab-bottle, .rm .lab-bottle, html:not(.js) .lab-meter, .rm .lab-meter,
+html:not(.js) .lab-hint, .rm .lab-hint, html:not(.js) .lab-rail, .rm .lab-rail, html:not(.js) .lab-bottle, .rm .lab-bottle, html:not(.js) .lab-meter, .rm .lab-meter,
 html:not(.js) .lab-fruits, .rm .lab-fruits, html:not(.js) .lab-canvas, .rm .lab-canvas { display: none; }
 html:not(.js) .lab-panels, .rm .lab-panels { position: static; width: auto; height: auto; transform: none; margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 40px 32px; }
 html:not(.js) .lp, .rm .lp { position: static; }
@@ -374,6 +379,7 @@ html:not(.js) .cup-canvas, .rm .cup-canvas, html:not(.js) .holo, .rm .holo, html
 
   .lab-head { top: calc(var(--nav-h) + 16px); right: var(--pad); }
   .lab-head p { font-size: .92rem; }
+  .lab-hint { left: 0; right: 0; top: calc(var(--nav-h) + 84px); justify-content: center; font-size: .85rem; }
   .lab-rail { left: 0; right: 0; top: auto; bottom: calc(80px + env(safe-area-inset-bottom) + 176px); display: flex; justify-content: center; gap: 0; }
   .lab-rail button, .lab-rail button[aria-current="true"] { font-size: 0; gap: 0; padding: 8px 6px; transform: none; }
   .lab-rail { z-index: 6; }

@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 M = json.loads((ROOT / "menu.json").read_text(encoding="utf-8"))
 B = M["business"]
 E = html.escape
-VER = "18"
+VER = "20"
 
 
 # ---------- helpers ----------
@@ -340,6 +340,7 @@ PAGE = f'''<!DOCTYPE html>
       <h2 id="lab-h">Cold-pressed juice</h2>
       <p>{E(J["note"])}. Every bottle {J["price"]}.</p>
     </header>
+    <p class="lab-hint" aria-live="polite"><span class="lh-count">1 of {len(J["items"])}</span><span class="lh-text">Scroll down for the next juice</span><span class="lh-arrow" aria-hidden="true"></span></p>
     <ol class="lab-rail" aria-label="Choose a juice">{lab_rail}</ol>
     <canvas class="lab-canvas" aria-hidden="true"></canvas>
     <div class="lab-bottle" aria-hidden="true">{bottle_svg("lab")}</div>
