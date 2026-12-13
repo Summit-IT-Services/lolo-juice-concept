@@ -9,7 +9,7 @@ const ENABLED = !root.classList.contains('rm') && !!(probe.getContext('webgl2') 
 
 const MOBILE = matchMedia('(max-width: 760px)').matches;
 const DPR = Math.min(window.devicePixelRatio || 1, MOBILE ? 1.75 : 2);
-const RED = '#d61f4b', TEAL = '#2a9d8f', CREAM = '#fbf6ec';
+const RED = '#d61f4b', TEAL = '#16776c', CREAM = '#fbf6ec';
 
 
 /* ---------- shared helpers ---------- */
@@ -17,7 +17,7 @@ function makeRenderer(canvas) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   r.setPixelRatio(DPR);
   r.toneMapping = THREE.NeutralToneMapping;   // keeps juice colours true (ACES washed them out)
-  r.toneMappingExposure = 1;
+  r.toneMappingExposure = .9;
   r.outputColorSpace = THREE.SRGBColorSpace;
   return r;
 }
@@ -112,11 +112,11 @@ const backGlass = makeGlass(.0, .25); backGlass.side = THREE.BackSide;   // the 
 
 /* juice: saturated colour that darkens toward the edges so it reads as a rounded body of liquid */
 function makeLiquid(color) {
-  const m = new THREE.MeshPhysicalMaterial({ color, roughness: .12, clearcoat: .8, clearcoatRoughness: .06, emissive: new THREE.Color(color), emissiveIntensity: .06 });
+  const m = new THREE.MeshPhysicalMaterial({ color, roughness: .12, clearcoat: .8, clearcoatRoughness: .06, emissive: new THREE.Color(color), emissiveIntensity: .02 });
   m.onBeforeCompile = sh => {
     sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', `
       float ndvL = clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);
-      gl_FragColor.rgb *= mix(0.58, 1.06, pow(ndvL, 0.55));
+      gl_FragColor.rgb *= mix(0.5, 1.0, pow(ndvL, 0.55));
       #include <dithering_fragment>`);
   };
   return m;
@@ -186,15 +186,16 @@ function juiceRing() {
   const fogCol = new THREE.Color('#e9f7d9');
   const camera = new THREE.PerspectiveCamera(MOBILE ? 28 : 24, 1, .1, 80);
   const target = new THREE.Vector3(0, 1.2, R);
-  const CY = 2.4, CZ = R + (MOBILE ? 13 : 10.5);
+  const SHORT = MOBILE && innerHeight < 860;     // small phones: pull the camera back so the bottle clears the hint and the dots
+  const CY = 2.4, CZ = R + (MOBILE ? (SHORT ? 15.5 : 13) : 10.5);
   camera.position.set(0, CY, CZ);
   camera.lookAt(target);
   const FRONT = CZ - R;   // fog starts just behind the featured bottle so the others melt into the page colour
   scene.fog = new THREE.Fog(fogCol, FRONT + .35, FRONT + 3.2);
-  const key = new THREE.DirectionalLight('#ffffff', 2.2); key.position.set(3, 6, R + 5); scene.add(key);
+  const key = new THREE.DirectionalLight('#ffffff', 1.5); key.position.set(3, 6, R + 5); scene.add(key);
   const rim = new THREE.PointLight('#ffffff', 14, 12, 1.6); rim.position.set(-1.8, 2.4, R - 1.2); scene.add(rim);
   scene.add(new THREE.HemisphereLight('#ffffff', '#cfe8c4', .45));
-  const spot = new THREE.SpotLight('#fffaf0', 60, 9, .42, .6, 1.4); spot.position.set(.4, 5.2, R + 1.4); spot.target.position.set(0, .9, R);
+  const spot = new THREE.SpotLight('#fffaf0', 24, 9, .42, .7, 1.4); spot.position.set(.4, 5.2, R + 1.4); spot.target.position.set(0, .9, R);
   scene.add(spot, spot.target);
   const glowTex = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
@@ -247,7 +248,7 @@ function juiceRing() {
 
   let ang = 0, angV = 0, mx = 0, my = 0, tmx = 0, tmy = 0, last = 0, time = 0;
   pin.addEventListener('pointermove', e => { tmx = (e.clientX / innerWidth - .5); tmy = (e.clientY / innerHeight - .5); });
-  const resize = () => fit(renderer, camera, pin, 0, MOBILE ? .03 : 0);
+  const resize = () => fit(renderer, camera, pin, 0, MOBILE ? -.005 : 0);
   resize(); addEventListener('resize', resize);
   const tmp = new THREE.Color();
 
@@ -298,10 +299,10 @@ function heroBottle() {
   scene.environment = envFor(renderer);
   const camera = new THREE.PerspectiveCamera(24, 1, .1, 50);
   camera.position.set(0, 1.5, 9.8); camera.lookAt(0, 1.3, 0);
-  const key = new THREE.DirectionalLight('#ffffff', 2.2); key.position.set(3, 6, 5); scene.add(key);
+  const key = new THREE.DirectionalLight('#ffffff', 1.5); key.position.set(3, 6, 5); scene.add(key);
   const rim = new THREE.PointLight('#c8f169', 16, 10, 1.6); rim.position.set(-2, 2.2, -1.2); scene.add(rim);
   scene.add(new THREE.HemisphereLight('#ffffff', '#cfe8c4', .5));
-  const hs = new THREE.SpotLight('#fffaf0', 50, 10, .45, .6, 1.4); hs.position.set(.6, 5.4, 1.8); hs.target.position.set(0, .9, 0); scene.add(hs, hs.target);
+  const hs = new THREE.SpotLight('#fffaf0', 22, 10, .45, .7, 1.4); hs.position.set(.6, 5.4, 1.8); hs.target.position.set(0, .9, 0); scene.add(hs, hs.target);
   const b = makeBottle(D[0]); b.scale.setScalar(1.12); scene.add(b);
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), new THREE.MeshBasicMaterial({ map: softShadow(), transparent: true, depthWrite: false }));
   sh.rotation.x = -Math.PI / 2; sh.position.y = .002; scene.add(sh);
