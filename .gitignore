@@ -1,0 +1,11 @@
+# working files: not part of the published site
+src_media/
+src_stock/
+_stock/
+_art_raw/
+_shots/
+_video/
+img/
+NOTES.md
+*.bak
+__pycache__/

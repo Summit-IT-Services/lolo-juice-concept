@@ -1,0 +1,389 @@
+{
+  "business": {
+    "name": "LoLo Juice",
+    "phone": "970-423-6864",
+    "email": "lolo.juice.breck@gmail.com",
+    "street": "505 S Main St. B4b",
+    "city": "Breckenridge",
+    "region": "CO",
+    "zip": "80424",
+    "hours_text": "8am – 4pm daily",
+    "open": "08:00",
+    "close": "16:00",
+    "instagram": "lolojuicebreck",
+    "years": 11
+  },
+  "juices": {
+    "note": "12oz. Pressed in-house, daily",
+    "price": "$10.55",
+    "items": [
+      {
+        "name": "Mean Green",
+        "ing": [
+          "cucumber",
+          "celery",
+          "spinach",
+          "kale",
+          "lemon",
+          "ginger root"
+        ],
+        "color": "#4f9a2c",
+        "glow": "#7fd34a",
+        "img": "mean-green"
+      },
+      {
+        "name": "Detox Green",
+        "ing": [
+          "cucumber",
+          "parsley",
+          "apple",
+          "spinach",
+          "lemon"
+        ],
+        "color": "#7ea83a",
+        "glow": "#b9e05c",
+        "img": "detox-green"
+      },
+      {
+        "name": "What's Up Doc",
+        "ing": [
+          "carrot",
+          "apple",
+          "spinach",
+          "lemon",
+          "ginger root"
+        ],
+        "color": "#ec7a1c",
+        "glow": "#ffa24d",
+        "img": null
+      },
+      {
+        "name": "Beet Me Up",
+        "ing": [
+          "beet",
+          "carrot",
+          "ginger root",
+          "orange",
+          "lemon"
+        ],
+        "color": "#a3123a",
+        "glow": "#ff3f73",
+        "img": "beet-me-up"
+      },
+      {
+        "name": "Lemonhead",
+        "ing": [
+          "apple",
+          "lemon"
+        ],
+        "color": "#efd860",
+        "glow": "#fff08a",
+        "img": "lemonhead"
+      },
+      {
+        "name": "Alpenglow",
+        "ing": [
+          "carrot",
+          "pineapple",
+          "orange",
+          "lemon",
+          "ginger root"
+        ],
+        "color": "#f9921e",
+        "glow": "#ffbf47",
+        "img": null
+      },
+      {
+        "name": "Sunrise",
+        "ing": [
+          "grapefruit",
+          "carrot",
+          "pear",
+          "ginger root"
+        ],
+        "color": "#f2683a",
+        "glow": "#ff9466",
+        "img": "sunrise"
+      }
+    ],
+    "extras": [
+      {
+        "name": "Fresh pressed Celery Juice",
+        "size": "8oz",
+        "price": "$5.55"
+      },
+      {
+        "name": "Fresh squeezed Orange Juice",
+        "size": "8oz",
+        "price": "$5.55"
+      }
+    ]
+  },
+  "shots": {
+    "note": "2oz",
+    "items": [
+      {
+        "name": "Wellness",
+        "ing": "ginger root - lemon - cayenne pepper",
+        "price": "$6"
+      },
+      {
+        "name": "Turmeric Allay",
+        "ing": "turmeric root - coconut water - black pepper essential oil",
+        "price": "$6"
+      },
+      {
+        "name": "ACV",
+        "ing": "apple cider vinegar - lemon - apple - cinnamon",
+        "price": "$6"
+      },
+      {
+        "name": "Wheatgrass",
+        "ing": "wheatgrass - coconut water",
+        "price": "$6"
+      }
+    ]
+  },
+  "smoothies": {
+    "items": [
+      {
+        "name": "LoLo",
+        "ing": "banana - strawberries - almond milk - strawberry plant-based protein",
+        "p16": "$10.50",
+        "p24": "$12.50"
+      },
+      {
+        "name": "Mountain Trop",
+        "ing": "banana - blueberries - pineapple - coconut - agave - coconut milk",
+        "p16": "$10.50",
+        "p24": "$12.50"
+      },
+      {
+        "name": "Imperial",
+        "ing": "banana - pineapple - mango - kale - fresh squeezed orange",
+        "p16": "$10.50",
+        "p24": "$12.50"
+      },
+      {
+        "name": "Colorado",
+        "ing": "strawberries - blueberries - raspberries - fresh squeezed orange & lemon - agave",
+        "p16": "$10.50",
+        "p24": "$12.50"
+      },
+      {
+        "name": "Fast Break",
+        "ing": "blueberries - oats - greek yogurt - agave - oat milk",
+        "p16": "$10.50",
+        "p24": "$12.50"
+      },
+      {
+        "name": "Cashew Coffee",
+        "ing": "banana - cashews - dates - oats - coffee - espresso powder",
+        "p16": "$10.50",
+        "p24": "$12.50"
+      },
+      {
+        "name": "Emerald",
+        "ing": "banana - LoLo almond butter - spinach - kale - superfood greens - almond milk",
+        "p16": "$10.50",
+        "p24": "$12.50"
+      },
+      {
+        "name": "Elvis",
+        "ing": "banana - LoLo almond butter - greek yogurt - almond milk - protein choice",
+        "p16": "$10.50",
+        "p24": "$12.50"
+      },
+      {
+        "name": "Acai Power",
+        "ing": "acai - banana - LoLo almond butter - vanilla plant-based protein - coconut milk",
+        "price": "$14"
+      },
+      {
+        "name": "Apple Cinnamon",
+        "ing": "banana - apple - oats - cinnamon - agave",
+        "p16": "$10.50",
+        "p24": "$12.50"
+      }
+    ],
+    "boosters": [
+      {
+        "name": "Proteins",
+        "ing": "whey protein (chocolate, vanilla), plant protein (chocolate, vanilla, strawberry, unflavored), collagen peptides, superfood greens blend, matcha, maca, CBD",
+        "price": "$3"
+      },
+      {
+        "name": "Superfoods",
+        "ing": "hemp, chia, flax, ginger, turmeric, bee pollen",
+        "price": "$2"
+      }
+    ]
+  },
+  "bowls": {
+    "note": "Our homemade acai base includes delicious organic acai, banana, mixed fruit and coconut milk",
+    "items": [
+      {
+        "name": "Beyond",
+        "ing": "house made granola - banana - strawberries - blueberries - honey",
+        "price": "$17",
+        "img": "bowl-beyond"
+      },
+      {
+        "name": "Contest",
+        "ing": "house made granola - banana - LoLo almond butter - cacao nibs - honey",
+        "price": "$17",
+        "img": "bowl-contest"
+      },
+      {
+        "name": "Crystal",
+        "ing": "house made granola - strawberries - coconut - Nutella",
+        "price": "$16",
+        "img": null
+      },
+      {
+        "name": "Outback",
+        "ing": "house made granola - banana - goji berries - hemp seed",
+        "price": "$16",
+        "img": "bowl-outback"
+      },
+      {
+        "name": "Serenity",
+        "ing": "house made granola - pineapple - goji berries - coconut - chia seed",
+        "price": "$16",
+        "img": null
+      }
+    ]
+  },
+  "toasts": {
+    "note": "All of our avocado toasts include freshly smashed avocado with salt & pepper on sourdough bread",
+    "items": [
+      {
+        "name": "Kensho",
+        "ing": "sliced tomato - LoLo chili oil drizzle",
+        "price": "$12"
+      },
+      {
+        "name": "Zendo",
+        "ing": "\"everything bagel\" seasoning - olive oil drizzle",
+        "price": "$10"
+      },
+      {
+        "name": "Kokomo",
+        "ing": "capers - pepitas - red onion - olive oil drizzle",
+        "price": "$11"
+      },
+      {
+        "name": "Peru",
+        "ing": "arugula - sliced radish - feta - balsamic glaze drizzle",
+        "price": "$13"
+      },
+      {
+        "name": "Ruby",
+        "ing": "diced tomato - kalamata olives - feta - olive oil drizzle",
+        "price": "$13"
+      },
+      {
+        "name": "Summit",
+        "ing": "sliced cucumber - dill - olive oil drizzle",
+        "price": "$11"
+      }
+    ]
+  },
+  "greens": {
+    "note": "Mixed greens + quinoa with your choice below",
+    "items": [
+      {
+        "name": "Californian",
+        "ing": "red bell pepper - tomato - cucumber - red onion - avocado - LoLo balsamic dressing",
+        "price": "$16"
+      },
+      {
+        "name": "Thai",
+        "ing": "chicken or tofu - radicchio - carrot - cucumber - red bell pepper - sesame seeds - LoLo almond sauce",
+        "price": "$16"
+      },
+      {
+        "name": "Mediterranean",
+        "ing": "chicken or tofu - tomato - kalamata olives - red onion - cucumber - feta - LoLo balsamic dressing",
+        "price": "$17"
+      },
+      {
+        "name": "Georgian",
+        "ing": "chicken or tofu - avocado - red onion - feta - pecans - fresh fruit - LoLo balsamic dressing",
+        "price": "$18"
+      },
+      {
+        "name": "Southwest",
+        "ing": "chicken or tofu - black beans - roasted corn - red bell pepper - red onion - avocado - cilantro lime dressing",
+        "price": "$16"
+      }
+    ]
+  },
+  "other": {
+    "items": [
+      {
+        "name": "Energy Balls",
+        "ing": "Our flavors: chocolate mint, cherry pistachio, lemon coconut, dirty chai, matcha pistachio, chocolate almond, almond joy",
+        "prices": [
+          [
+            "single",
+            "$2.50"
+          ],
+          [
+            "4-pack",
+            "$8"
+          ],
+          [
+            "baker's dozen",
+            "$26"
+          ]
+        ]
+      },
+      {
+        "name": "Bonfire Burritos",
+        "ing": "Made in Golden, Colorado! Choose: chorizo, bacon, or veggie",
+        "price": "$9"
+      },
+      {
+        "name": "AB Toast",
+        "ing": "LoLo almond butter - banana - honey (on sourdough)",
+        "price": "$8"
+      },
+      {
+        "name": "LoLo Granola Bowl",
+        "ing": "LoLo granola - greek yogurt - strawberries - banana - honey",
+        "price": "$10"
+      },
+      {
+        "name": "Coffee",
+        "ing": "12oz",
+        "price": "$3"
+      },
+      {
+        "name": "Two Leaves Tea",
+        "ing": "",
+        "price": "$4"
+      }
+    ]
+  },
+  "reviews": {
+    "_source": "Rating 4.4 from 232 reviews seen (Maps embed card) on the Google Maps listing 2026-12-12. Quotes are Google reviews as republished (labelled 'on Google') on restaurantguru.com/LoLo-Juice-Breckenridge, read 2026-12-12; review 1 is an excerpt. Swap in the owner's favourite reviews before launch.",
+    "rating": 4.4,
+    "maps_url": "https://maps.google.com/?cid=7292012448473452903",
+    "items": [
+      {
+        "quote": "Loved that everything is made fresh to order! Came here three times in 2 days for smashed-on-the-spot Avocado Toast...",
+        "name": "Stu A.",
+        "mentions": "Avocado toast",
+        "section": "toasts"
+      },
+      {
+        "quote": "I’m here all the time and I’m obsessed with the Acai Power Smoothie! I even have a punch card because I come so often.",
+        "name": "Kelsie R.",
+        "mentions": "Acai Power smoothie",
+        "section": "smoothies"
+      }
+    ],
+    "count": 232
+  }
+}
