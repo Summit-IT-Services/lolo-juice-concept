@@ -9,7 +9,7 @@ const ENABLED = !root.classList.contains('rm') && !!(probe.getContext('webgl2') 
 
 const MOBILE = matchMedia('(max-width: 760px)').matches;
 const DPR = Math.min(window.devicePixelRatio || 1, MOBILE ? 1.75 : 2);
-const RED = '#d61f4b', TEAL = '#16776c', CREAM = '#fbf6ec';
+const RED = '#d61f4b', TEAL = '#0e5c53', CREAM = '#f4ecdc';
 
 
 /* ---------- shared helpers ---------- */
@@ -134,9 +134,9 @@ function labelTexture(j) {
   spiral(g, 470, 66, 26, 3, 7, RED);
   // name, stacked like the printed labels
   const words = j.n.split(' '), lines = words.length > 2 ? [words.slice(0, -1).join(' '), words.at(-1)] : words;
-  g.fillStyle = TEAL; g.textAlign = 'center'; g.font = '600 66px Onest';
+  g.fillStyle = TEAL; g.textAlign = 'center'; g.font = '700 68px Onest';
   lines.forEach((w, i) => g.fillText(w, 760, 110 + i * 70));
-  g.font = '500 33px Onest';
+  g.font = '600 34px Onest';
   const ing = j.i || [];
   const rows = []; for (let k = 0; k < ing.length; k += 3) rows.push(ing.slice(k, k + 3).join('   '));
   rows.forEach((r, i) => g.fillText(r, 760, 110 + lines.length * 70 + 24 + i * 40));
@@ -155,7 +155,7 @@ function makeBottle(j) {
   const liquid = new THREE.Mesh(liquidGeo, liquidMat); liquid.renderOrder = 1;
   const glass = new THREE.Mesh(glassGeo, glassMat); glass.renderOrder = 3;
   const glassBack = new THREE.Mesh(glassGeo, backGlass); glassBack.renderOrder = 0;
-  const labelMat = new THREE.MeshStandardMaterial({ map: labelTexture(j), roughness: .6 });
+  const labelMat = new THREE.MeshStandardMaterial({ map: labelTexture(j), roughness: .85, envMapIntensity: .35, color: new THREE.Color(.92, .92, .92) });
   const label = new THREE.Mesh(labelGeo, labelMat);
   label.position.y = .82; label.renderOrder = 2;
   const cap = new THREE.Mesh(capGeo, capMat); cap.position.y = 2.24;
@@ -185,13 +185,26 @@ function juiceRing() {
   scene.environment = envFor(renderer);
   const fogCol = new THREE.Color('#e9f7d9');
   const camera = new THREE.PerspectiveCamera(MOBILE ? 28 : 24, 1, .1, 80);
-  const target = new THREE.Vector3(0, 1.2, R);
-  const SHORT = MOBILE && innerHeight < 860;     // small phones: pull the camera back so the bottle clears the hint and the dots
-  const CY = 2.4, CZ = R + (MOBILE ? (SHORT ? 15.5 : 13) : 10.5);
-  camera.position.set(0, CY, CZ);
-  camera.lookAt(target);
-  const FRONT = CZ - R;   // fog starts just behind the featured bottle so the others melt into the page colour
-  scene.fog = new THREE.Fog(fogCol, FRONT + .35, FRONT + 3.2);
+  const target = new THREE.Vector3(0, MOBILE ? 1.42 : 1.2, R);
+  let CY = 2.4, CZ = R + (MOBILE ? 13 : 10.5), offY = 0;
+  scene.fog = new THREE.Fog(fogCol, 1, 2);
+  const frame = () => {
+    if (MOBILE) {   // measure the free space on screen and size + centre the bottle in it
+      const pr = pin.getBoundingClientRect(), H = pr.height;
+      const top = document.querySelector('.lab-hint').getBoundingClientRect().bottom - pr.top + 14;
+      const bot = document.querySelector('.lab-panels').getBoundingClientRect().top - pr.top - 16;
+      const avail = Math.max(160, bot - top);
+      const d = 2.95 * H / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * avail);   // bottle + cap fill the gap
+      CZ = R + d; CY = 1.42 + d * .1;
+      offY = (H / 2 - (top + bot) / 2) / H;
+      const lf = document.querySelector('.lab-fruits');   // the ingredient pieces circle the bottle wherever it lands
+      if (lf) { lf.style.top = ((top + bot) / 2) + 'px'; lf.style.width = (avail * 1.55) + 'px'; }
+    }
+    camera.position.set(0, CY, CZ); camera.lookAt(target);
+    const FRONT = CZ - R;   // fog starts just behind the featured bottle so the others melt into the page colour
+    scene.fog.near = FRONT + .35; scene.fog.far = FRONT + 3.2;
+  };
+  frame();
   const key = new THREE.DirectionalLight('#ffffff', 1.5); key.position.set(3, 6, R + 5); scene.add(key);
   const rim = new THREE.PointLight('#ffffff', 14, 12, 1.6); rim.position.set(-1.8, 2.4, R - 1.2); scene.add(rim);
   scene.add(new THREE.HemisphereLight('#ffffff', '#cfe8c4', .45));
@@ -249,7 +262,7 @@ function juiceRing() {
 
   let ang = 0, angV = 0, mx = 0, my = 0, tmx = 0, tmy = 0, last = 0, time = 0;
   pin.addEventListener('pointermove', e => { tmx = (e.clientX / innerWidth - .5); tmy = (e.clientY / innerHeight - .5); });
-  const resize = () => fit(renderer, camera, pin, 0, MOBILE ? -.005 : 0);
+  const resize = () => { frame(); fit(renderer, camera, pin, 0, offY); };
   resize(); addEventListener('resize', resize);
   const tmp = new THREE.Color();
 
