@@ -5,58 +5,240 @@
   "side_style": "Studio product photograph, three-quarter side view, isolated on a plain pure white seamless background, soft daylight, crisp detail, fresh vibrant colours, centered with empty space around it. ",
   "tail": " No text, no letters, no logos, no labels, no hands, no people, no cutlery clutter, no table, no props.",
   "items": [
-    {"id": "f-cucumber", "s": "cut", "p": "One round slice of fresh green cucumber with seeds visible, slightly tilted."},
-    {"id": "f-celery", "s": "cut", "p": "One short fresh green celery stalk with a few leaves."},
-    {"id": "f-spinach", "s": "cut", "p": "One fresh dark green spinach leaf."},
-    {"id": "f-kale", "s": "cut", "p": "One curly fresh green kale leaf."},
-    {"id": "f-lemon", "s": "cut", "p": "One round slice of bright yellow lemon, cross-section showing segments."},
-    {"id": "f-ginger", "s": "cut", "p": "One knobby piece of fresh ginger root with a cut end showing pale yellow flesh."},
-    {"id": "f-parsley", "s": "cut", "p": "One sprig of fresh flat-leaf parsley."},
-    {"id": "f-apple", "s": "cut", "p": "One half of a crisp green apple, cut face showing white flesh and seeds."},
-    {"id": "f-carrot", "s": "cut", "p": "One short fresh orange carrot with a small green top."},
-    {"id": "f-beet", "s": "cut", "p": "One half of a fresh beetroot, cut face showing deep magenta rings."},
-    {"id": "f-orange", "s": "cut", "p": "One round slice of juicy orange, cross-section showing segments."},
-    {"id": "f-pineapple", "s": "cut", "p": "One triangular wedge of fresh golden pineapple with a bit of skin."},
-    {"id": "f-grapefruit", "s": "cut", "p": "One round slice of pink grapefruit, cross-section showing ruby segments."},
-    {"id": "f-pear", "s": "cut", "p": "One half of a ripe green-yellow pear, cut face showing the core."},
-    {"id": "f-strawberry", "s": "cut", "p": "One ripe red strawberry with green leaves."},
-    {"id": "f-blueberry", "s": "cut", "p": "A small cluster of three fresh blueberries."},
-    {"id": "f-banana", "s": "cut", "p": "One ripe yellow banana, half peeled."},
-    {"id": "f-mint", "s": "cut", "p": "One small sprig of fresh mint leaves."},
-    {"id": "f-raspberry", "s": "cut", "p": "One ripe red raspberry."},
-
-    {"id": "bowl-beyond", "s": "dish", "p": "A round matte white bowl of thick purple acai smoothie topped with neat rows of crunchy granola, sliced banana, sliced strawberries and blueberries, with a thin honey drizzle."},
-    {"id": "bowl-contest", "s": "dish", "p": "A round matte white bowl of thick purple acai smoothie topped with neat rows of crunchy granola, sliced banana, a swirl of almond butter and cacao nibs, with a thin honey drizzle."},
-    {"id": "bowl-crystal", "s": "dish", "p": "A round matte white bowl of thick purple acai smoothie topped with neat rows of crunchy granola, sliced strawberries and shredded coconut, with a chocolate hazelnut spread drizzle."},
-    {"id": "bowl-outback", "s": "dish", "p": "A round matte white bowl of thick purple acai smoothie topped with neat rows of crunchy granola, sliced banana, red goji berries and a sprinkle of hemp seeds."},
-    {"id": "bowl-serenity", "s": "dish", "p": "A round matte white bowl of thick purple acai smoothie topped with neat rows of crunchy granola, golden pineapple chunks, red goji berries, coconut flakes and chia seeds."},
-
-    {"id": "toast-kensho", "s": "dish", "p": "One slice of rustic sourdough toast spread with smashed green avocado, topped with thin red tomato slices, cracked black pepper and a drizzle of red chili oil."},
-    {"id": "toast-zendo", "s": "dish", "p": "One slice of rustic sourdough toast spread with smashed green avocado, generously sprinkled with everything bagel seasoning of sesame and poppy seeds, with an olive oil drizzle."},
-    {"id": "toast-kokomo", "s": "dish", "p": "One slice of rustic sourdough toast spread with smashed green avocado, topped with capers, green pumpkin seeds and thin slices of red onion, with an olive oil drizzle."},
-    {"id": "toast-peru", "s": "dish", "p": "One slice of rustic sourdough toast spread with smashed green avocado, topped with fresh arugula, thin pink radish slices, crumbled white feta and a dark balsamic glaze drizzle."},
-    {"id": "toast-ruby", "s": "dish", "p": "One slice of rustic sourdough toast spread with smashed green avocado, topped with diced red tomato, black kalamata olives and crumbled white feta, with an olive oil drizzle."},
-    {"id": "toast-summit", "s": "dish", "p": "One slice of rustic sourdough toast spread with smashed green avocado, topped with overlapping thin cucumber rounds and fresh dill sprigs, with an olive oil drizzle."},
-
-    {"id": "greens-californian", "s": "dish", "p": "A round matte white bowl of mixed salad greens and quinoa topped with sliced red bell pepper, cherry tomatoes, cucumber, thin red onion and a fanned sliced avocado, with balsamic dressing."},
-    {"id": "greens-thai", "s": "dish", "p": "A round matte white bowl of mixed salad greens and quinoa topped with golden cubes of tofu, purple radicchio, shredded carrot, cucumber, red bell pepper strips and sesame seeds, with a creamy almond sauce drizzle."},
-    {"id": "greens-mediterranean", "s": "dish", "p": "A round matte white bowl of mixed salad greens and quinoa topped with sliced grilled chicken, tomato, black kalamata olives, thin red onion, cucumber and crumbled white feta."},
-    {"id": "greens-georgian", "s": "dish", "p": "A round matte white bowl of mixed salad greens and quinoa topped with sliced grilled chicken, sliced avocado, thin red onion, crumbled feta, pecans and fresh strawberries and apple slices."},
-    {"id": "greens-southwest", "s": "dish", "p": "A round matte white bowl of mixed salad greens and quinoa topped with black beans, roasted golden corn, red bell pepper, red onion, sliced avocado and fresh cilantro, with a creamy lime dressing."},
-
-    {"id": "shot-wellness", "s": "side", "p": "One small clear glass shot glass filled with cloudy pale golden ginger lemon juice, a lemon wedge and a small piece of ginger beside it."},
-    {"id": "shot-turmeric", "s": "side", "p": "One small clear glass shot glass filled with bright vivid orange turmeric juice, a small piece of fresh turmeric root beside it."},
-    {"id": "shot-acv", "s": "side", "p": "One small clear glass shot glass filled with clear amber apple cider vinegar tonic, a cinnamon stick and an apple slice beside it."},
-    {"id": "shot-wheatgrass", "s": "side", "p": "One small clear glass shot glass filled with vivid bright green wheatgrass juice, a few fresh wheatgrass blades beside it."},
-
-    {"id": "glass-celery", "s": "side", "p": "One tall clear drinking glass of fresh pale green celery juice, a celery stalk beside it."},
-    {"id": "glass-orange", "s": "side", "p": "One tall clear drinking glass of fresh squeezed orange juice with pulp, half an orange beside it."},
-
-    {"id": "other-energy", "s": "dish", "p": "A neat round pile of homemade energy balls in different flavours: chocolate, matcha green, coconut-rolled, pistachio-crusted and cherry."},
-    {"id": "other-burrito", "s": "side", "p": "One breakfast burrito cut in half, wrapped in foil, showing scrambled egg, potato, peppers and chorizo inside."},
-    {"id": "other-abtoast", "s": "dish", "p": "One slice of rustic sourdough toast spread with almond butter, topped with banana slices and a honey drizzle."},
-    {"id": "other-granola", "s": "dish", "p": "A round matte white bowl of thick greek yogurt topped with crunchy granola, sliced strawberries, sliced banana and a honey drizzle."},
-    {"id": "other-coffee", "s": "side", "p": "One plain white ceramic mug of hot black coffee with light steam."},
-    {"id": "other-tea", "s": "side", "p": "One clear glass cup of hot herbal tea with a tea bag string, amber colour."}
+    {
+      "id": "f-cucumber",
+      "s": "cut",
+      "p": "One round slice of fresh green cucumber with seeds visible, slightly tilted."
+    },
+    {
+      "id": "f-celery",
+      "s": "cut",
+      "p": "One short fresh green celery stalk with a few leaves."
+    },
+    {
+      "id": "f-spinach",
+      "s": "cut",
+      "p": "One fresh dark green spinach leaf."
+    },
+    {
+      "id": "f-kale",
+      "s": "cut",
+      "p": "One curly fresh green kale leaf."
+    },
+    {
+      "id": "f-lemon",
+      "s": "cut",
+      "p": "One round slice of bright yellow lemon, cross-section showing segments."
+    },
+    {
+      "id": "f-ginger",
+      "s": "cut",
+      "p": "One knobby piece of fresh ginger root with a cut end showing pale yellow flesh."
+    },
+    {
+      "id": "f-parsley",
+      "s": "cut",
+      "p": "One sprig of fresh flat-leaf parsley."
+    },
+    {
+      "id": "f-apple",
+      "s": "cut",
+      "p": "One half of a crisp green apple, cut face showing white flesh and seeds."
+    },
+    {
+      "id": "f-carrot",
+      "s": "cut",
+      "p": "One short fresh orange carrot with a small green top."
+    },
+    {
+      "id": "f-beet",
+      "s": "cut",
+      "p": "One half of a fresh beetroot, cut face showing deep magenta rings."
+    },
+    {
+      "id": "f-orange",
+      "s": "cut",
+      "p": "One round slice of juicy orange, cross-section showing segments."
+    },
+    {
+      "id": "f-pineapple",
+      "s": "cut",
+      "p": "One triangular wedge of fresh golden pineapple with a bit of skin."
+    },
+    {
+      "id": "f-grapefruit",
+      "s": "cut",
+      "p": "One round slice of pink grapefruit, cross-section showing ruby segments."
+    },
+    {
+      "id": "f-pear",
+      "s": "cut",
+      "p": "One half of a ripe green-yellow pear, cut face showing the core."
+    },
+    {
+      "id": "f-strawberry",
+      "s": "cut",
+      "p": "One ripe red strawberry with green leaves."
+    },
+    {
+      "id": "f-blueberry",
+      "s": "cut",
+      "p": "A small cluster of three fresh blueberries."
+    },
+    {
+      "id": "f-banana",
+      "s": "cut",
+      "p": "One ripe yellow banana, half peeled."
+    },
+    {
+      "id": "f-mint",
+      "s": "cut",
+      "p": "One small sprig of fresh mint leaves."
+    },
+    {
+      "id": "f-raspberry",
+      "s": "cut",
+      "p": "One ripe red raspberry."
+    },
+    {
+      "id": "bowl-beyond",
+      "s": "dish",
+      "p": "A round matte white bowl of thick purple acai smoothie topped with neat rows of crunchy granola, sliced banana, sliced strawberries and blueberries, with a thin honey drizzle."
+    },
+    {
+      "id": "bowl-contest",
+      "s": "dish",
+      "p": "A round matte white bowl of thick purple acai smoothie topped with neat rows of crunchy granola, sliced banana, a swirl of almond butter and cacao nibs, with a thin honey drizzle."
+    },
+    {
+      "id": "bowl-crystal",
+      "s": "dish",
+      "p": "A round matte white bowl of thick purple acai smoothie topped with neat rows of crunchy granola, sliced strawberries and shredded coconut, with a chocolate hazelnut spread drizzle."
+    },
+    {
+      "id": "bowl-outback",
+      "s": "dish",
+      "p": "A round matte white bowl of thick purple acai smoothie topped with neat rows of crunchy granola, sliced banana, red goji berries and a sprinkle of hemp seeds."
+    },
+    {
+      "id": "bowl-serenity",
+      "s": "dish",
+      "p": "A round matte white bowl of thick purple acai smoothie topped with neat rows of crunchy granola, golden pineapple chunks, red goji berries, coconut flakes and chia seeds."
+    },
+    {
+      "id": "toast-kensho",
+      "s": "dish",
+      "p": "One slice of rustic sourdough toast spread with smashed green avocado, topped with thin red tomato slices, cracked black pepper and a drizzle of red chili oil."
+    },
+    {
+      "id": "toast-zendo",
+      "s": "dish",
+      "p": "One slice of rustic sourdough toast spread with smashed green avocado, generously sprinkled with everything bagel seasoning of sesame and poppy seeds, with an olive oil drizzle."
+    },
+    {
+      "id": "toast-kokomo",
+      "s": "dish",
+      "p": "One slice of rustic sourdough toast spread with smashed green avocado, topped with capers, green pumpkin seeds and thin slices of red onion, with an olive oil drizzle."
+    },
+    {
+      "id": "toast-peru",
+      "s": "dish",
+      "p": "One slice of rustic sourdough toast spread with smashed green avocado, topped with fresh arugula, thin pink radish slices, crumbled white feta and a dark balsamic glaze drizzle."
+    },
+    {
+      "id": "toast-ruby",
+      "s": "dish",
+      "p": "One slice of rustic sourdough toast spread with smashed green avocado, topped with diced red tomato, black kalamata olives and crumbled white feta, with an olive oil drizzle."
+    },
+    {
+      "id": "toast-summit",
+      "s": "dish",
+      "p": "One slice of rustic sourdough toast spread with smashed green avocado, topped with overlapping thin cucumber rounds and fresh dill sprigs, with an olive oil drizzle."
+    },
+    {
+      "id": "greens-californian",
+      "s": "dish",
+      "p": "A round matte white bowl of mixed salad greens and quinoa topped with sliced red bell pepper, cherry tomatoes, cucumber, thin red onion and a fanned sliced avocado, with balsamic dressing."
+    },
+    {
+      "id": "greens-thai",
+      "s": "dish",
+      "p": "A round matte white bowl of mixed salad greens and quinoa topped with golden cubes of tofu, purple radicchio, shredded carrot, cucumber, red bell pepper strips and sesame seeds, with a creamy almond sauce drizzle."
+    },
+    {
+      "id": "greens-mediterranean",
+      "s": "dish",
+      "p": "A round matte white bowl of mixed salad greens and quinoa topped with sliced grilled chicken, tomato, black kalamata olives, thin red onion, cucumber and crumbled white feta."
+    },
+    {
+      "id": "greens-georgian",
+      "s": "dish",
+      "p": "A round matte white bowl of mixed salad greens and quinoa topped with sliced grilled chicken, sliced avocado, thin red onion, crumbled feta, pecans and fresh strawberries and apple slices."
+    },
+    {
+      "id": "greens-southwest",
+      "s": "dish",
+      "p": "A round matte white bowl of mixed salad greens and quinoa topped with black beans, roasted golden corn, red bell pepper, red onion, sliced avocado and fresh cilantro, with a creamy lime dressing."
+    },
+    {
+      "id": "shot-wellness",
+      "s": "side",
+      "p": "One small clear glass shot glass filled with cloudy pale golden ginger lemon juice, a lemon wedge and a small piece of ginger beside it."
+    },
+    {
+      "id": "shot-turmeric",
+      "s": "side",
+      "p": "One small clear glass shot glass filled with bright vivid orange turmeric juice, a small piece of fresh turmeric root beside it."
+    },
+    {
+      "id": "shot-acv",
+      "s": "side",
+      "p": "One small clear glass shot glass filled with clear amber apple cider vinegar tonic, a cinnamon stick and an apple slice beside it."
+    },
+    {
+      "id": "shot-wheatgrass",
+      "s": "side",
+      "p": "One small clear glass shot glass filled with vivid bright green wheatgrass juice, a few fresh wheatgrass blades beside it."
+    },
+    {
+      "id": "glass-celery",
+      "s": "side",
+      "p": "One tall clear drinking glass of fresh pale green celery juice, a celery stalk beside it."
+    },
+    {
+      "id": "glass-orange",
+      "s": "side",
+      "p": "One tall clear drinking glass of fresh squeezed orange juice with pulp, half an orange beside it."
+    },
+    {
+      "id": "other-energy",
+      "s": "side",
+      "p": "Realistic macro food photograph of a loose pile of six homemade oatmeal energy bites, three-quarter view. Each bite is rough, lumpy and uneven, made of rolled oats bound with peanut butter and honey, the oat flakes mixed all the way through the dough, tiny flax seeds, and only a few small chocolate chips half buried. Natural crumbly texture with cracks and loose oat bits, warm golden tan colour. Two bites are darker cocoa and oat with the same rough texture, one bite is coated in shredded coconut. Crumbs on the surface."
+    },
+    {
+      "id": "other-burrito",
+      "s": "side",
+      "p": "One breakfast burrito cut in half, wrapped in foil, showing scrambled egg, potato, peppers and chorizo inside."
+    },
+    {
+      "id": "other-abtoast",
+      "s": "dish",
+      "p": "One slice of rustic sourdough toast spread with almond butter, topped with banana slices and a honey drizzle."
+    },
+    {
+      "id": "other-granola",
+      "s": "dish",
+      "p": "A round matte white bowl of thick greek yogurt topped with crunchy granola, sliced strawberries, sliced banana and a honey drizzle."
+    },
+    {
+      "id": "other-coffee",
+      "s": "side",
+      "p": "One plain white ceramic mug of hot black coffee with light steam."
+    },
+    {
+      "id": "other-tea",
+      "s": "side",
+      "p": "One clear glass cup of hot herbal tea with a tea bag string, amber colour."
+    }
   ]
 }
